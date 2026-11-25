@@ -1,7 +1,7 @@
 "use client";
 
 import { Progress } from "@/components/ui/progress";
-import { toast } from "@/components/ui/toast";
+import { toast } from "sonner";
 import { useUploadThing } from "@/lib/uploadthing";
 import { cn } from "@/lib/utils";
 import { Image, Loader2, MousePointerSquareDashed } from "lucide-react";
@@ -31,9 +31,7 @@ const Page = () => {
 
     setIsDragOver(false);
 
-    toast.add({
-      type: "error",
-      title: `${file.file.type || "This file"} type is not supported.`,
+    toast.error(`${file.file.type || "This file"} type is not supported`, {
       description: "Please choose a PNG, JPG, or JPEG image instead.",
     });
   };
