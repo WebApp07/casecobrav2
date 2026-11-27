@@ -7,6 +7,9 @@ export const PRODUCT_PRICES = {
     smooth: 0,
     textured: 3_00,
   },
+  accessories: {
+    magsafeCharger: 15_00,
+  },
 } as const;
 
 export const BASE_PRICE = 14_00;

@@ -3,14 +3,16 @@
 import { CaseColor } from "@prisma/client";
 import { useEffect, useRef, useState } from "react";
 import { AspectRatio } from "./ui/aspect-ratio";
-import { cn } from "@/lib/utils";
+import { getColorCss } from "@/validators/option-validator";
 
 const PhonePreview = ({
   croppedImageUrl,
   color,
+  customColor,
 }: {
   croppedImageUrl: string;
   color: CaseColor;
+  customColor?: string | null;
 }) => {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -33,10 +35,6 @@ const PhonePreview = ({
     return () => window.removeEventListener("resize", handleResize);
   }, [ref.current]);
 
-  let caseBackgroundColor = "bg-zinc-950";
-  if (color === "blue") caseBackgroundColor = "bg-blue-950";
-  if (color === "rose") caseBackgroundColor = "bg-rose-950";
-
   return (
     <AspectRatio ref={ref} ratio={3000 / 2001} className="relative">
       <div
@@ -50,10 +48,8 @@ const PhonePreview = ({
       >
         <img
           width={renderedDimensions.width / (3000 / 637)}
-          className={cn(
-            "phone-skew relative z-20 rounded-t-[15px] rounded-b-[10px] md:rounded-t-[30px] md:rounded-b-[20px]",
-            caseBackgroundColor,
-          )}
+          className="phone-skew relative z-20 rounded-t-[15px] rounded-b-[10px] md:rounded-t-[30px] md:rounded-b-[20px]"
+          style={{ background: getColorCss(color, customColor) }}
           src={croppedImageUrl}
         />
       </div>

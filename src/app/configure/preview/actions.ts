@@ -37,6 +37,10 @@ export const createCheckoutSession = async ({
     price += PRODUCT_PRICES.material.polycarbonate;
   }
 
+  if (configuration.magsafeCharger) {
+    price += PRODUCT_PRICES.accessories.magsafeCharger;
+  }
+
   let order: Order | undefined = undefined;
 
   const existingOrder = await db.order.findFirst({

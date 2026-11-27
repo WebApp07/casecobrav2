@@ -240,19 +240,19 @@ export default function Home() {
           <ul className="mx-auto mt-12 max-w-prose sm:text-lg space-y-2 w-fit">
             <li className="w-fit">
               <Check className="h-5 w-5 text-green-600 inline mr-1.5" />
-              High-quality silicone material
+              Choose silicone or soft polycarbonate
             </li>
             <li className="w-fit">
               <Check className="h-5 w-5 text-green-600 inline mr-1.5" />
-              Scratch- and fingerprint resistant coating
+              Scratch-resistant coating on the polycarbonate option
             </li>
             <li className="w-fit">
               <Check className="h-5 w-5 text-green-600 inline mr-1.5" />
-              Wireless charging compatible
+              Wireless-charging compatible on supported iPhone models{" "}
             </li>
             <li className="w-fit">
-              <Check className="h-5 w-5 text-green-600 inline mr-1.5" />5 year
-              print warranty
+              <Check className="h-5 w-5 text-green-600 inline mr-1.5" /> 5-year
+              print guarantee
             </li>
 
             <div className="flex justify-center">

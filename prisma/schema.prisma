@@ -14,12 +14,42 @@ enum OrderStatus {
 }
 
 enum PhoneModel {
-  iphonex
-  iphone11
-  iphone12
-  iphone13
-  iphone14
+  iphone18pro
+  iphone18
+  iphone18promax
+  iphone17
+  iphone17pro
+  iphone17e
+  iphone17promax
+  iphoneair
+  iphone16e
+  iphone16pro
+  iphone16plus
+  iphone16
+  iphone16promax
   iphone15
+  iphone15pro
+  iphone15promax
+  iphone15plus
+  iphone14
+  iphone14promax
+  iphone14pro
+  iphone14plus
+  iphone13promax
+  iphone13pro
+  iphone13
+  iphone13mini
+  iphone12pro
+  iphone12
+  iphone12promax
+  iphone12mini
+  iphone11
+  iphone11pro
+  iphone11promax
+  iphonex
+  iphonexr
+  iphonexs
+  iphonexsmax
 }
 
 enum CaseMaterial {
@@ -36,6 +66,18 @@ enum CaseColor {
   black
   blue
   rose
+  white
+  red
+  green
+  purple
+  yellow
+  orange
+  gray
+  pink
+  sunset
+  ocean
+  lavender
+  custom
 }
 
 model Configuration {
@@ -44,9 +86,11 @@ model Configuration {
   height          Int
   imageUrl        String
   color           CaseColor?
+  customColor     String?
   model           PhoneModel?
   material        CaseMaterial?
   finish          CaseFinish?
+  magsafeCharger  Boolean       @default(false)
   croppedImageUrl String?
   Order           Order[]
 }

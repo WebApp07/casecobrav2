@@ -81,6 +81,7 @@ const ThankYou = () => {
           <PhonePreview
             croppedImageUrl={configuration.croppedImageUrl!}
             color={color!}
+            customColor={configuration.customColor}
           />
         </div>
 

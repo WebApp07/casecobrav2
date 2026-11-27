@@ -3,8 +3,8 @@
 import Phone from "@/components/Phone";
 import { Button } from "@/components/ui/button";
 import { BASE_PRICE, PRODUCT_PRICES } from "@/config/products";
-import { cn, formatPrice } from "@/lib/utils";
-import { COLORS, FINISHES, MODELS } from "@/validators/option-validator";
+import { formatPrice } from "@/lib/utils";
+import { FINISHES, MODELS, getColorCss } from "@/validators/option-validator";
 import { Configuration } from "@prisma/client";
 import { useMutation } from "@tanstack/react-query";
 import { ArrowRight, Check } from "lucide-react";
@@ -25,11 +25,7 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
   const [showConfetti, setShowConfetti] = useState<boolean>(false);
   useEffect(() => setShowConfetti(true));
 
-  const { color, model, finish, material } = configuration;
-
-  const tw = COLORS.find(
-    (supportedColor) => supportedColor.value === color,
-  )?.tw;
+  const { color, model, finish, material, magsafeCharger } = configuration;
 
   const { label: modelLabel } = MODELS.options.find(
     ({ value }) => value === model,
@@ -39,6 +35,8 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
   if (material === "polycarbonate")
     totalPrice += PRODUCT_PRICES.material.polycarbonate;
   if (finish === "textured") totalPrice += PRODUCT_PRICES.finish.textured;
+  if (magsafeCharger)
+    totalPrice += PRODUCT_PRICES.accessories.magsafeCharger;
 
   const { mutate: createPaymentSession, isPending } = useMutation({
     mutationKey: ["get-checkout-session"],
@@ -85,7 +83,10 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
       <div className="mt-20 flex flex-col items-center md:grid text-sm sm:grid-cols-12 sm:grid-rows-1 sm:gap-x-6 md:gap-x-8 lg:gap-x-12">
         <div className="md:col-span-4 lg:col-span-3 md:row-span-2 md:row-end-2">
           <Phone
-            className={cn(`bg-${tw}`, "max-w-[150px] md:max-w-full")}
+            className="max-w-[150px] md:max-w-full"
+            style={{
+              background: getColorCss(color, configuration.customColor),
+            }}
             imgSrc={configuration.croppedImageUrl!}
           />
         </div>
@@ -144,6 +145,17 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
                     <p className="text-gray-600">Soft polycarbonate material</p>
                     <p className="font-medium text-gray-900">
                       {formatPrice(PRODUCT_PRICES.material.polycarbonate / 100)}
+                    </p>
+                  </div>
+                ) : null}
+
+                {magsafeCharger ? (
+                  <div className="flex items-center justify-between py-1 mt-2">
+                    <p className="text-gray-600">Magnetic wireless charger</p>
+                    <p className="font-medium text-gray-900">
+                      {formatPrice(
+                        PRODUCT_PRICES.accessories.magsafeCharger / 100,
+                      )}
                     </p>
                   </div>
                 ) : null}

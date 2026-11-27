@@ -13,6 +13,7 @@ import {
   FINISHES,
   MATERIALS,
   MODELS,
+  getColorCss,
 } from "@/validators/option-validator";
 import { Label } from "@/components/ui/label";
 import {
@@ -22,8 +23,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Check, ChevronsUpDown } from "lucide-react";
-import { BASE_PRICE } from "@/config/products";
+import {
+  ArrowRight,
+  Check,
+  ChevronsUpDown,
+  Search,
+  Smartphone,
+} from "lucide-react";
+import { BASE_PRICE, PRODUCT_PRICES } from "@/config/products";
 import { toast } from "sonner";
 import { useUploadThing } from "@/lib/uploadthing";
 import { useMutation } from "@tanstack/react-query";
@@ -43,6 +50,8 @@ const DesignConfigurator = ({
 }: DesignConfiguratorProps) => {
   const router = useRouter();
 
+  const [modelSearch, setModelSearch] = useState("");
+
   const { mutate: saveConfig, isPending } = useMutation({
     mutationKey: ["save-config"],
     mutationFn: async (args: SaveConfigArgs) => {
@@ -60,16 +69,35 @@ const DesignConfigurator = ({
   });
 
   const [options, setOptions] = useState<{
-    color: (typeof COLORS)[number];
+    color: string;
     model: (typeof MODELS.options)[number];
     material: (typeof MATERIALS.options)[number];
     finish: (typeof FINISHES.options)[number];
+    magsafeCharger: boolean;
   }>({
-    color: COLORS[0],
-    model: MODELS.options[0],
+    color: COLORS[0].value,
+    model:
+      MODELS.options.find((option) => option.value === "iphone18") ??
+      MODELS.options[0],
     material: MATERIALS.options[0],
     finish: FINISHES.options[0],
+    magsafeCharger: false,
   });
+
+  const selectedColor = COLORS.find((color) => color.value === options.color);
+  const colorLabel = selectedColor?.label ?? "Custom";
+
+  const filteredModels = MODELS.options.filter((model) =>
+    model.label.toLowerCase().includes(modelSearch.toLowerCase()),
+  );
+
+  const modelGroups = filteredModels.reduce<
+    Record<string, (typeof MODELS.options)[number][]>
+  >((groups, model) => {
+    const group = `iPhone ${model.label.split(" ")[1]}`;
+    groups[group] = [...(groups[group] ?? []), model];
+    return groups;
+  }, {});
 
   const [renderedDimension, setRenderedDimension] = useState({
     width: imageDimensions.width / 4,
@@ -169,10 +197,8 @@ const DesignConfigurator = ({
           </AspectRatio>
           <div className="absolute z-40 inset-0 left-[3px] top-px right-[3px] bottom-px rounded-[32px] shadow-[0_0_0_99999px_rgba(229,231,235,0.6)]" />
           <div
-            className={cn(
-              "absolute inset-0 left-[3px] top-px right-[3px] bottom-px rounded-[32px]",
-              `bg-${options.color.tw}`,
-            )}
+            className="absolute inset-0 left-[3px] top-px right-[3px] bottom-px rounded-[32px]"
+            style={{ background: getColorCss(options.color) }}
           />
         </div>
 
@@ -239,71 +265,148 @@ const DesignConfigurator = ({
                     }));
                   }}
                 >
-                  <Label>Color: {options.color.label}</Label>
-                  <div className="mt-3 flex items-center space-x-3">
+                  <Label>Color: {colorLabel}</Label>
+                  <div className="mt-3 flex flex-wrap gap-3">
                     {COLORS.map((color) => (
                       <RadioGroup.Option
-                        key={color.label}
-                        value={color}
-                        className={({ active, checked }) =>
+                        key={color.value}
+                        value={color.value}
+                        className={({ checked }) =>
                           cn(
-                            "relative -m-0.5 flex cursor-pointer items-center justify-center rounded-full p-0.5 active:ring-0 focus:ring-0 active:outline-none focus:outline-none border-2 border-transparent",
+                            "relative -m-0.5 flex cursor-pointer items-center justify-center rounded-full border-2 border-transparent p-0.5",
                             {
-                              [`border-${color.tw}`]: active || checked,
+                              "border-zinc-900": checked,
                             },
                           )
                         }
                       >
                         <span
-                          className={cn(
-                            `bg-${color.tw}`,
-                            "h-8 w-8 rounded-full border border-black border-opacity-10",
-                          )}
+                          className="h-8 w-8 rounded-full border border-black border-opacity-10"
+                          style={{ background: color.css }}
                         />
                       </RadioGroup.Option>
                     ))}
                   </div>
                 </RadioGroup>
 
-                <div className="relative flex flex-col gap-3 w-full">
-                  <Label>Model</Label>
-                  <DropdownMenu>
+                <label className="flex cursor-pointer items-center gap-3">
+                  <span
+                    className={cn(
+                      "h-8 w-8 rounded-full border border-black border-opacity-10",
+                      options.color.startsWith("#") &&
+                        "ring-2 ring-zinc-900 ring-offset-2",
+                    )}
+                    style={{
+                      background: options.color.startsWith("#")
+                        ? options.color
+                        : "#ffffff",
+                    }}
+                  />
+                  <input
+                    type="color"
+                    value={
+                      options.color.startsWith("#") ? options.color : "#ffffff"
+                    }
+                    onChange={(event) =>
+                      setOptions((prev) => ({
+                        ...prev,
+                        color: event.target.value,
+                      }))
+                    }
+                    className="sr-only"
+                  />
+                  <span className="text-sm text-zinc-600">Custom color</span>
+                </label>
+
+                <div className="relative flex flex-col gap-2 w-full">
+                  <div className="flex items-center justify-between">
+                    <Label>Model</Label>
+                    <span className="text-xs text-zinc-500">
+                      {MODELS.options.length} models
+                    </span>
+                  </div>
+                  <DropdownMenu
+                    onOpenChange={(open) => {
+                      if (!open) setModelSearch("");
+                    }}
+                  >
                     <DropdownMenuTrigger asChild>
                       <Button
                         variant="outline"
                         role="combobox"
-                        className="w-full justify-between"
+                        className="h-12 w-full justify-between rounded-lg px-3 font-normal"
                       >
-                        {options.model.label}
+                        <span className="flex items-center gap-2.5">
+                          <Smartphone className="h-4 w-4 text-zinc-500" />
+                          {options.model.label}
+                        </span>
                         <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                      {MODELS.options.map((model) => (
-                        <DropdownMenuItem
-                          key={model.label}
-                          className={cn(
-                            "flex text-sm gap-1 items-center p-1.5 cursor-default hover:bg-zinc-100",
-                            {
-                              "bg-zinc-100":
-                                model.label === options.model.label,
-                            },
-                          )}
-                          onClick={() => {
-                            setOptions((prev) => ({ ...prev, model }));
-                          }}
-                        >
-                          <Check
-                            className={cn(
-                              "mr-2 h-4 w-4",
-                              model.label === options.model.label
-                                ? "opacity-100"
-                                : "opacity-0",
-                            )}
-                          />
-                          {model.label}
-                        </DropdownMenuItem>
-                      ))}
+                    <DropdownMenuContent
+                      align="start"
+                      sideOffset={6}
+                      className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-[260px] p-0"
+                    >
+                      <div className="flex items-center gap-2 border-b px-3">
+                        <Search className="h-4 w-4 text-zinc-400" />
+                        <input
+                          value={modelSearch}
+                          onChange={(event) =>
+                            setModelSearch(event.target.value)
+                          }
+                          placeholder="Search models..."
+                          className="h-10 w-full bg-transparent text-sm outline-none placeholder:text-zinc-400"
+                        />
+                      </div>
+                      <div className="max-h-72 overflow-y-auto p-1.5">
+                        {filteredModels.length === 0 ? (
+                          <p className="p-4 text-center text-sm text-zinc-500">
+                            No models found
+                          </p>
+                        ) : (
+                          Object.entries(modelGroups).map(([group, models]) => (
+                            <div key={group}>
+                              <p className="px-2 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-zinc-400">
+                                {group}
+                              </p>
+                              {models.map((model) => {
+                                const selected =
+                                  model.value === options.model.value;
+
+                                return (
+                                  <DropdownMenuItem
+                                    key={model.value}
+                                    onSelect={() => {
+                                      setOptions((prev) => ({
+                                        ...prev,
+                                        model,
+                                      }));
+                                    }}
+                                    className={cn(
+                                      "flex cursor-pointer items-center gap-2 p-2 text-sm",
+                                      {
+                                        "bg-zinc-100": selected,
+                                      },
+                                    )}
+                                  >
+                                    <Check
+                                      className={cn("h-4 w-4", {
+                                        "opacity-0": !selected,
+                                      })}
+                                    />
+                                    {model.label}
+                                  </DropdownMenuItem>
+                                );
+                              })}
+                            </div>
+                          ))
+                        )}
+                      </div>
+                      <p className="border-t px-3 py-2 text-xs text-zinc-500">
+                        {filteredModels.length} of {MODELS.options.length}{" "}
+                        models
+                      </p>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
@@ -364,7 +467,9 @@ const DesignConfigurator = ({
                               className="mt-2 flex text-sm sm:ml-4 sm:mt-0 sm:flex-col sm:text-right"
                             >
                               <span className="font-medium text-gray-900">
-                                {formatPrice(option.price / 100)}
+                                {option.price === 0
+                                  ? "Included"
+                                  : `+${formatPrice(option.price / 100)}`}
                               </span>
                             </RadioGroup.Description>
                           </RadioGroup.Option>
@@ -373,42 +478,88 @@ const DesignConfigurator = ({
                     </RadioGroup>
                   ),
                 )}
+
+                <div>
+                  <Label>Add-ons</Label>
+                  <label className="mt-3 flex cursor-pointer items-center justify-between gap-3 rounded-lg border-2 border-zinc-200 bg-white px-6 py-4 shadow-sm">
+                    <span className="flex items-center gap-3">
+                      <input
+                        type="checkbox"
+                        checked={options.magsafeCharger}
+                        onChange={(event) =>
+                          setOptions((prev) => ({
+                            ...prev,
+                            magsafeCharger: event.target.checked,
+                          }))
+                        }
+                        className="h-4 w-4 rounded border-zinc-300"
+                      />
+                      <span>
+                        <span className="flex items-center gap-2">
+                          <span className="text-sm font-medium text-gray-900">
+                            MagSafe charger
+                          </span>
+                          <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-600">
+                            Popular
+                          </span>
+                        </span>
+                        <span className="block text-gray-500">
+                          Wireless charger shipped with your case
+                        </span>
+                      </span>
+                    </span>
+                    <span className="font-medium text-gray-900">
+                      +
+                      {formatPrice(
+                        PRODUCT_PRICES.accessories.magsafeCharger / 100,
+                      )}
+                    </span>
+                  </label>
+                </div>
               </div>
             </div>
           </div>
         </ScrollArea>
 
-        <div className="w-full px-8 h-16 bg-white">
-          <div className="h-px w-full bg-zinc-200" />
-          <div className="w-full h-full flex justify-end items-center">
-            <div className="w-full flex gap-6 items-center">
-              <p className="font-medium whitespace-nowrap">
-                {formatPrice(
-                  (BASE_PRICE + options.finish.price + options.material.price) /
-                    100,
-                )}
-              </p>
-              <Button
-                isLoading={isPending}
-                disabled={isPending}
-                loadingText="Saving"
-                onClick={() =>
-                  saveConfig({
-                    configId,
-                    color: options.color.value,
-                    finish: options.finish.value,
-                    material: options.material.value,
-                    model: options.model.value,
-                  })
-                }
-                size="sm"
-                className="w-full"
-              >
-                Continue
-                <ArrowRight className="h-4 w-4 ml-1.5 inline" />
-              </Button>
-            </div>
+        <div className="w-full bg-white px-8 py-4">
+          <div className="mb-3 h-px w-full bg-zinc-200" />
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-zinc-500">Total</span>
+            <span className="font-medium whitespace-nowrap">
+              {formatPrice(
+                (BASE_PRICE +
+                  options.finish.price +
+                  options.material.price +
+                  (options.magsafeCharger
+                    ? PRODUCT_PRICES.accessories.magsafeCharger
+                    : 0)) /
+                  100,
+              )}
+            </span>
           </div>
+          <Button
+            isLoading={isPending}
+            disabled={isPending}
+            loadingText="Saving"
+            onClick={() =>
+              saveConfig({
+                configId,
+                color: selectedColor ? selectedColor.value : "custom",
+                customColor: selectedColor ? null : options.color,
+                finish: options.finish.value,
+                material: options.material.value,
+                model: options.model.value,
+                magsafeCharger: options.magsafeCharger,
+              })
+            }
+            className="mt-4 w-full"
+          >
+            Continue
+            <ArrowRight className="ml-1.5 inline h-4 w-4" />
+          </Button>
+          <p className="mt-3 text-center text-xs text-zinc-500">
+            Printed in 48 hours
+          </p>
         </div>
       </div>
     </div>
