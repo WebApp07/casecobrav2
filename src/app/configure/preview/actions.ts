@@ -56,8 +56,6 @@ export const createCheckoutSession = async ({
         configurationId: configuration.id,
       },
     });
-
-    console.log(user.id);
   }
 
   const product = await stripe.products.create({
@@ -72,7 +70,7 @@ export const createCheckoutSession = async ({
   const stripeSession = await stripe.checkout.sessions.create({
     success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/thank-you?orderId=${order.id}`,
     cancel_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/configure/preview?id=${configuration.id}`,
-    payment_method_types: ["card", "paypal"],
+    payment_method_types: ["card"],
     mode: "payment",
     shipping_address_collection: {
       allowed_countries: ["DE", "US"],

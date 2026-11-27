@@ -42,14 +42,17 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
 
   const { mutate: createPaymentSession } = useMutation({
     mutationKey: ["get-checkout-session"],
-    mutationFn: createCheckoutSession,
+    mutationFn: (args: { configId: string }) => createCheckoutSession(args),
     onSuccess: ({ url }) => {
       if (url) router.push(url);
       else throw new Error("Unable to retrieve payment URL.");
     },
-    onError: () => {
+    onError: (error) => {
       toast.error("Something went wrong", {
-        description: "There was an error on our end. Please try again.",
+        description:
+          error instanceof Error
+            ? error.message
+            : "There was an error on our end. Please try again.",
       });
     },
   });
