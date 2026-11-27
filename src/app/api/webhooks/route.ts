@@ -4,9 +4,7 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
-// Newer Stripe API versions put shipping details under `collected_information`
-// instead of `shipping_details` on the event payload.
-type AddressLike = {
+type AddressShipping = {
   city?: string | null;
   country?: string | null;
   line1?: string | null;
@@ -14,14 +12,14 @@ type AddressLike = {
   state?: string | null;
 };
 
-type ShippingDetailsLike = {
+type ShippingDetails = {
   name?: string | null;
-  address?: AddressLike | null;
+  address?: AddressShipping | null;
 };
 
 type CheckoutSession = Stripe.Checkout.Session & {
   collected_information?: {
-    shipping_details?: ShippingDetailsLike | null;
+    shipping_details?: ShippingDetails | null;
   } | null;
 };
 
@@ -52,7 +50,6 @@ export async function POST(req: Request) {
       if (!order) throw new Error("Order not found");
       if (order.userId !== userId) throw new Error("Order user mismatch");
 
-      // Make retries and manual resends safe — don't create duplicate addresses.
       if (order.isPaid) {
         return NextResponse.json({ result: event, ok: true });
       }
@@ -64,7 +61,8 @@ export async function POST(req: Request) {
 
       if (!billingDetails?.email) throw new Error("Missing user email");
       if (!billingDetails.address) throw new Error("Missing billing address");
-      if (!shippingDetails?.address) throw new Error("Missing shipping address");
+      if (!shippingDetails?.address)
+        throw new Error("Missing shipping address");
 
       const billingAddress = billingDetails.address;
       const shippingAddress = shippingDetails.address;
@@ -75,7 +73,7 @@ export async function POST(req: Request) {
           isPaid: true,
           shippingAddress: {
             create: {
-              name: shippingDetails.name ?? billingDetails.name ?? "Unknown",
+              name: shippingDetails.name ?? billingDetails.name ?? "",
               city: shippingAddress.city ?? "",
               country: shippingAddress.country ?? "",
               postalCode: shippingAddress.postal_code ?? "",
@@ -85,7 +83,7 @@ export async function POST(req: Request) {
           },
           billingAddress: {
             create: {
-              name: billingDetails.name ?? "Unknown",
+              name: billingDetails.name ?? "",
               city: billingAddress.city ?? "",
               country: billingAddress.country ?? "",
               postalCode: billingAddress.postal_code ?? "",
