@@ -99,7 +99,7 @@ export async function POST(req: Request) {
       });
 
       await resend.emails.send({
-        from: "CaseCobra <saas.bus.zero.to.hero@gmail.com>",
+        from: "customizephonecase <saas.bus.zero.to.hero@gmail.com>",
         // @ts-ignore
         to: [event.data.object.customer_details.email],
         subject: "Thanks for your order!",
