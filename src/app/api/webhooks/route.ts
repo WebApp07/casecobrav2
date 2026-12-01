@@ -46,13 +46,15 @@ export async function POST(req: Request) {
       const session = event.data.object as CheckoutSession;
 
       const { userId, orderId } = session.metadata ?? {};
-      if (!userId || !orderId) {
+      if (!orderId) {
         throw new Error("Invalid request metadata");
       }
 
       const order = await db.order.findUnique({ where: { id: orderId } });
       if (!order) throw new Error("Order not found");
-      if (order.userId !== userId) throw new Error("Order user mismatch");
+      if (order.userId && userId && order.userId !== userId) {
+        throw new Error("Order user mismatch");
+      }
 
       if (order.isPaid) {
         return NextResponse.json({ result: event, ok: true });
@@ -64,9 +66,29 @@ export async function POST(req: Request) {
         session.collected_information?.shipping_details;
 
       if (!billingDetails?.email) throw new Error("Missing user email");
-      if (!billingDetails.address) throw new Error("Missing billing address");
       if (!shippingDetails?.address)
         throw new Error("Missing shipping address");
+
+      let orderUserId = order.userId;
+
+      if (!orderUserId && userId) {
+        const existingUser = await db.user.findUnique({
+          where: { id: userId },
+        });
+        if (existingUser) orderUserId = existingUser.id;
+      }
+
+      if (!orderUserId) {
+        const existingUser = await db.user.findFirst({
+          where: { email: billingDetails.email },
+        });
+        const user =
+          existingUser ??
+          (await db.user.create({
+            data: { email: billingDetails.email },
+          }));
+        orderUserId = user.id;
+      }
 
       const billingAddress = billingDetails.address;
       const shippingAddress = shippingDetails.address;
@@ -75,6 +97,7 @@ export async function POST(req: Request) {
         where: { id: orderId },
         data: {
           isPaid: true,
+          user: { connect: { id: orderUserId } },
           shippingAddress: {
             create: {
               name: shippingDetails.name ?? billingDetails.name ?? "",
@@ -87,12 +110,16 @@ export async function POST(req: Request) {
           },
           billingAddress: {
             create: {
-              name: billingDetails.name ?? "",
-              city: billingAddress.city ?? "",
-              country: billingAddress.country ?? "",
-              postalCode: billingAddress.postal_code ?? "",
-              street: billingAddress.line1 ?? "",
-              state: billingAddress.state,
+              name: billingDetails.name ?? shippingDetails.name ?? "",
+              city: billingAddress?.city ?? shippingAddress.city ?? "",
+              country:
+                billingAddress?.country ?? shippingAddress.country ?? "",
+              postalCode:
+                billingAddress?.postal_code ??
+                shippingAddress.postal_code ??
+                "",
+              street: billingAddress?.line1 ?? shippingAddress.line1 ?? "",
+              state: billingAddress?.state ?? shippingAddress.state,
             },
           },
         },
@@ -100,8 +127,7 @@ export async function POST(req: Request) {
 
       await resend.emails.send({
         from: "customizephonecase <saas.bus.zero.to.hero@gmail.com>",
-        // @ts-ignore
-        to: [event.data.object.customer_details.email],
+        to: [billingDetails.email],
         subject: "Thanks for your order!",
         react: OrderReceivedEmail({
           orderId,

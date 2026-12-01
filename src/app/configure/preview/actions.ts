@@ -22,10 +22,6 @@ export const createCheckoutSession = async ({
   const { getUser } = getKindeServerSession();
   const user = await getUser();
 
-  if (!user) {
-    throw new Error("You need to be logged in");
-  }
-
   const { finish, material } = configuration;
 
   let price = BASE_PRICE;
@@ -43,39 +39,36 @@ export const createCheckoutSession = async ({
 
   let order: Order | undefined = undefined;
 
-  const existingOrder = await db.order.findFirst({
-    where: {
-      userId: user.id,
-      configurationId: configuration.id,
-    },
-  });
+  if (user?.id) {
+    const existingOrder = await db.order.findFirst({
+      where: {
+        userId: user.id,
+        configurationId: configuration.id,
+        isPaid: false,
+      },
+    });
 
-  if (existingOrder) {
-    order = existingOrder;
-  } else {
+    if (existingOrder) {
+      order = existingOrder;
+    }
+  }
+
+  if (!order) {
     order = await db.order.create({
       data: {
         amount: price / 100,
-        userId: user.id,
+        userId: user?.id ?? null,
         configurationId: configuration.id,
       },
     });
   }
 
-  const product = await stripe.products.create({
-    name: "Custom iPhone Case",
-    images: [configuration.imageUrl],
-    default_price_data: {
-      currency: "USD",
-      unit_amount: price,
-    },
-  });
-
   const stripeSession = await stripe.checkout.sessions.create({
-    success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/thank-you?orderId=${order.id}`,
+    success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/thank-you?orderId=${order.id}&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/configure/preview?id=${configuration.id}`,
     payment_method_types: ["card"],
     mode: "payment",
+    ...(user?.email ? { customer_email: user.email } : {}),
     shipping_address_collection: {
       allowed_countries: [
         // North America
@@ -119,10 +112,22 @@ export const createCheckoutSession = async ({
       ],
     },
     metadata: {
-      userId: user.id,
       orderId: order.id,
+      ...(user?.id ? { userId: user.id } : {}),
     },
-    line_items: [{ price: product.default_price as string, quantity: 1 }],
+    line_items: [
+      {
+        price_data: {
+          currency: "USD",
+          unit_amount: price,
+          product_data: {
+            name: "Custom iPhone Case",
+            images: [configuration.imageUrl],
+          },
+        },
+        quantity: 1,
+      },
+    ],
   });
 
   return { url: stripeSession.url };

@@ -10,13 +10,39 @@ import PhonePreview from "@/components/PhonePreview";
 const ThankYou = () => {
   const searchParams = useSearchParams();
   const orderId = searchParams.get("orderId") || "";
+  const sessionId = searchParams.get("session_id") || undefined;
 
-  const { data } = useQuery({
-    queryKey: ["get-payment-status"],
-    queryFn: async () => await getPaymentStatus({ orderId }),
-    retry: true,
+  const { data, isError } = useQuery({
+    queryKey: ["get-payment-status", orderId, sessionId],
+    queryFn: async () => await getPaymentStatus({ orderId, sessionId }),
+    retry: 3,
     retryDelay: 500,
+    refetchInterval: (query) =>
+      query.state.data === false ? 1500 : false,
   });
+
+  if (isError) {
+    return (
+      <div className="w-full mt-24 flex justify-center px-4">
+        <div className="flex max-w-md flex-col items-center gap-2 text-center">
+          <h3 className="font-semibold text-xl">
+            We could not verify this order
+          </h3>
+          <p className="text-zinc-600">
+            If you have just paid, please check your confirmation email. If you
+            need help, contact{" "}
+            <a
+              href="mailto:support@keyversely.com"
+              className="font-medium text-green-700 underline underline-offset-2"
+            >
+              support@keyversely.com
+            </a>{" "}
+            with your order number.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (data === undefined) {
     return (
