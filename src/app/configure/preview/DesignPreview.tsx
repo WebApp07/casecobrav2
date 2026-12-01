@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import Confetti from "react-dom-confetti";
 import { createCheckoutSession } from "./actions";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useKindeBrowserClient } from "@kinde-oss/kinde-auth-nextjs";
 import LoginModal from "@/components/LoginModal";
 import { toast } from "sonner";
@@ -97,7 +98,7 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
           </h3>
           <div className="mt-3 flex items-center gap-1.5 text-base">
             <Check className="h-4 w-4 text-green-500" />
-            In stock and ready to ship
+            Estimated delivery 7–14 business days
           </div>
         </div>
 
@@ -171,7 +172,7 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
               </div>
             </div>
 
-            <div className="mt-8 flex justify-end pb-12">
+            <div className="mt-8 flex flex-col items-end pb-12">
               <Button
                 isLoading={isPending}
                 disabled={isPending}
@@ -181,6 +182,24 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
               >
                 Check out <ArrowRight className="h-4 w-4 ml-1.5 inline" />
               </Button>
+              <p className="mt-4 max-w-sm text-right text-xs leading-5 text-zinc-500">
+                Free shipping to the US, Canada, UK and most of Europe.
+                Estimated delivery 7–14 business days. 30-day returns — see our{" "}
+                <Link
+                  href="/refund-policy"
+                  className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                >
+                  Refund &amp; Returns Policy
+                </Link>
+                . By checking out, you agree to our{" "}
+                <Link
+                  href="/terms"
+                  className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                >
+                  Terms
+                </Link>
+                .
+              </p>
             </div>
           </div>
         </div>

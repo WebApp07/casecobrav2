@@ -45,7 +45,8 @@ const OrderReceivedEmail = ({
             <Heading style={global.heading}>Thank you for your order!</Heading>
             <Text style={global.text}>
               We're preparing everything for delivery and will notify you once
-              your package has been shipped. Delivery usually takes 2 days.
+              your package has been shipped. Estimated delivery is 7–14
+              business days from your order date.
             </Text>
             <Text style={{ ...global.text, marginTop: 24 }}>
               If you have any questions regarding your order, please feel free
@@ -56,8 +57,9 @@ const OrderReceivedEmail = ({
           <Section style={global.defaultPadding}>
             <Text style={adressTitle}>Shipping to: {shippingAddress.name}</Text>
             <Text style={{ ...global.text, fontSize: 14 }}>
-              {shippingAddress.street}, {shippingAddress.city},{" "}
-              {shippingAddress.state} {shippingAddress.postalCode}
+              {shippingAddress.street}, {shippingAddress.city}
+              {shippingAddress.state ? `, ${shippingAddress.state}` : ""}{" "}
+              {shippingAddress.postalCode}, {shippingAddress.country}
             </Text>
           </Section>
           <Hr style={global.hr} />

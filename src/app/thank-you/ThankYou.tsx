@@ -51,10 +51,11 @@ const ThankYou = () => {
         <div className="max-w-xl">
           <p className="text-base font-medium text-primary">Thank you!</p>
           <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
-            Your case is on the way!
+            Your order is confirmed!
           </h1>
           <p className="mt-2 text-base text-zinc-500">
-            We've received your order and are now processing it.
+            We've received your order and are preparing it for delivery.
+            Estimated delivery is 7–14 business days.
           </p>
 
           <div className="mt-12 text-sm font-medium">
@@ -71,7 +72,7 @@ const ThankYou = () => {
             <p className="mt-2 text-sm text-zinc-600">
               We at customizephonecase believe that a phone case doesn't only
               need to look good, but also last you for the years to come. We
-              offer a 5-year print guarantee: If you case isn't of the highest
+              offer a 5-year print guarantee: If your case isn't of the highest
               quality, we'll replace it for free.
             </p>
           </div>
@@ -94,8 +95,11 @@ const ThankYou = () => {
                   <span className="block">{shippingAddress?.name}</span>
                   <span className="block">{shippingAddress?.street}</span>
                   <span className="block">
-                    {shippingAddress?.postalCode} {shippingAddress?.city}
+                    {shippingAddress?.city}
+                    {shippingAddress?.state ? `, ${shippingAddress.state}` : ""}{" "}
+                    {shippingAddress?.postalCode}
                   </span>
+                  <span className="block">{shippingAddress?.country}</span>
                 </address>
               </div>
             </div>
@@ -106,8 +110,11 @@ const ThankYou = () => {
                   <span className="block">{billingAddress?.name}</span>
                   <span className="block">{billingAddress?.street}</span>
                   <span className="block">
-                    {billingAddress?.postalCode} {billingAddress?.city}
+                    {billingAddress?.city}
+                    {billingAddress?.state ? `, ${billingAddress.state}` : ""}{" "}
+                    {billingAddress?.postalCode}
                   </span>
+                  <span className="block">{billingAddress?.country}</span>
                 </address>
               </div>
             </div>
@@ -120,9 +127,9 @@ const ThankYou = () => {
             </div>
 
             <div>
-              <p className="font-medium text-zinc-900">Shipping Method</p>
+              <p className="font-medium text-zinc-900">Shipping method</p>
               <p className="mt-2 text-zinc-700">
-                DHL, takes up to 3 working days
+                International standard shipping, 7–14 business days
               </p>
             </div>
           </div>
