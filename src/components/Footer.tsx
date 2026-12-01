@@ -16,37 +16,60 @@ const Footer = () => {
       <MaxWidthWrapper>
         <div className="border-t border-gray-200" />
 
-        <div className="flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between">
-          <div className="text-center md:text-left">
-            <p className="text-sm text-muted-foreground">
-              &copy; {new Date().getFullYear()} Keyversely LLC. All rights
-              reserved.
+        <div className="grid gap-8 py-10 md:grid-cols-2">
+          <div>
+            <Link href="/" className="font-semibold text-gray-900">
+              customize
+              <span className="text-green-600">phonecase</span>
+            </Link>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Custom phone cases made to order from your photos.
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              customizephonecase is a brand of Keyversely LLC.{" "}
-              <a
-                href="mailto:support@keyversely.com"
-                className="underline decoration-gray-300 underline-offset-2 transition-colors hover:text-gray-600"
-              >
-                support@keyversely.com
-              </a>
+
+            <p className="mt-5 text-sm font-semibold text-gray-900">
+              Keyversely LLC
             </p>
+            <address className="mt-1 text-sm not-italic leading-6 text-muted-foreground">
+              63 N Burritt Ave, Rm 1180
+              <br />
+              Buffalo, WY 82834
+              <br />
+              United States
+            </address>
+            <a
+              href="mailto:support@keyversely.com"
+              className="mt-2 inline-block text-sm text-muted-foreground underline decoration-gray-300 underline-offset-2 transition-colors hover:text-gray-600"
+            >
+              support@keyversely.com
+            </a>
           </div>
 
-          <nav
-            aria-label="Policies and support"
-            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
-          >
-            {footerLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm text-muted-foreground transition-colors hover:text-gray-600"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          <div>
+            <p className="text-sm font-semibold text-gray-900">
+              Policies &amp; support
+            </p>
+            <nav
+              aria-label="Policies and support"
+              className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2"
+            >
+              {footerLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm text-muted-foreground transition-colors hover:text-gray-600"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-200 py-5">
+          <p className="text-xs text-muted-foreground">
+            &copy; {new Date().getFullYear()} Keyversely LLC. All rights
+            reserved. customizephonecase is a brand of Keyversely LLC.
+          </p>
         </div>
       </MaxWidthWrapper>
     </footer>
