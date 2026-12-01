@@ -1,6 +1,7 @@
 import { type ClassValue, clsx } from "clsx";
 import { Metadata } from "next";
 import { twMerge } from "tailwind-merge";
+import { SITE_URL } from "./site";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -42,6 +43,6 @@ export function constructMetadata({
       creator: "@aminezouguig",
     },
     icons,
-    metadataBase: new URL("https://customizephonecase.vercel.app/"),
+    metadataBase: new URL(SITE_URL),
   };
 }

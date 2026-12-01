@@ -16,8 +16,8 @@ const Footer = () => {
       <MaxWidthWrapper>
         <div className="border-t border-gray-200" />
 
-        <div className="grid gap-8 py-10 md:grid-cols-2">
-          <div>
+        <div className="grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-3">
+          <div className="md:col-span-2 lg:col-span-1">
             <Link href="/" className="font-semibold text-gray-900">
               customize
               <span className="text-green-600">phonecase</span>
@@ -42,6 +42,24 @@ const Footer = () => {
             >
               support@keyversely.com
             </a>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-gray-900">Shop</p>
+            <nav aria-label="Shop" className="mt-3 flex flex-col gap-2">
+              <Link
+                href="/products/custom-iphone-case"
+                className="text-sm text-muted-foreground transition-colors hover:text-gray-600"
+              >
+                Custom iPhone Case
+              </Link>
+              <Link
+                href="/configure/upload"
+                className="text-sm text-muted-foreground transition-colors hover:text-gray-600"
+              >
+                Design your case
+              </Link>
+            </nav>
           </div>
 
           <div>
