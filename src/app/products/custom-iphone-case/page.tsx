@@ -318,15 +318,17 @@ const ProductPage = () => {
 
             <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
               <div className="flex flex-wrap items-end gap-x-2">
+                <span className="pb-1 text-lg font-medium text-zinc-600">
+                  From
+                </span>
                 <span className="text-4xl font-bold tracking-tight text-gray-900">
                   {formatPrice(BASE_PRICE / 100)}
                 </span>
-                <span className="pb-1 text-sm text-zinc-600">base price</span>
               </div>
               <p className="mt-1 text-sm leading-6 text-zinc-600">
-                Final price depends on your options — up to{" "}
-                {formatPrice(MAX_PRICE / 100)}. Free standard shipping is
-                included.
+                Base configuration: silicone case with a smooth finish.
+                Optional upgrades are shown before payment. Free standard
+                shipping is included.
               </p>
 
               <Link
