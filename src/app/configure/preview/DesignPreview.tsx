@@ -23,9 +23,8 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
 
   const { color, model, finish, material, magsafeCharger } = configuration;
 
-  const { label: modelLabel } = MODELS.options.find(
-    ({ value }) => value === model,
-  )!;
+  const modelLabel =
+    MODELS.options.find(({ value }) => value === model)?.label ?? "Custom";
 
   let totalPrice = BASE_PRICE;
   if (material === "polycarbonate")
@@ -74,7 +73,7 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
             style={{
               background: getColorCss(color, configuration.customColor),
             }}
-            imgSrc={configuration.croppedImageUrl!}
+            imgSrc={configuration.croppedImageUrl ?? configuration.imageUrl}
           />
         </div>
 

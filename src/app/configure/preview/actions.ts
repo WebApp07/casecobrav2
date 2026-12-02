@@ -20,6 +20,12 @@ export const createCheckoutSession = async ({
     throw new Error("No such configuration found");
   }
 
+  if (!configuration.model || !configuration.material || !configuration.finish) {
+    throw new Error(
+      "This design is incomplete. Please finish choosing your phone model, material, and finish.",
+    );
+  }
+
   const { getUser } = getKindeServerSession();
   const user = await getUser();
 
@@ -36,6 +42,10 @@ export const createCheckoutSession = async ({
 
   if (configuration.magsafeCharger) {
     price += PRODUCT_PRICES.accessories.magsafeCharger;
+  }
+
+  if (!Number.isInteger(price) || price <= 0) {
+    throw new Error("Invalid price configuration.");
   }
 
   let order: Order | undefined = undefined;
