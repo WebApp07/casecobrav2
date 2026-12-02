@@ -173,10 +173,10 @@ const features = [
       "From iPhone X to iPhone 18 Pro Max, each case is produced for your exact model with precise cutouts.",
   },
   {
-    icon: ShieldCheck,
-    title: "5-year print guarantee",
+    icon: RefreshCw,
+    title: "30-day returns",
     description:
-      "If your print is not of the highest quality, we will replace the case for free. That is our promise.",
+      "Unused cases can be returned within 30 days. If your case arrives defective, damaged, or incorrect, we replace it or refund you.",
   },
 ];
 
@@ -357,7 +357,7 @@ const ProductPage = () => {
                   className="flex items-center gap-1.5 transition-colors hover:text-gray-900"
                 >
                   <ShieldCheck className="h-4 w-4 text-green-600" />
-                  5-year guarantee
+                  Defect replacement
                 </Link>
               </div>
             </div>
@@ -625,7 +625,7 @@ const ProductPage = () => {
               </span>
               <span className="inline-flex items-center gap-1">
                 <BadgeCheck className="h-3.5 w-3.5 text-green-400" />
-                5-year print guarantee
+                Defect replacement
               </span>
             </p>
           </div>

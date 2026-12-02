@@ -156,19 +156,22 @@ const TermsPage = () => {
         </p>
       </LegalSection>
 
-      <LegalSection title="7. Five-year print guarantee">
+      <LegalSection title="7. Print quality and defects">
         <p>
-          We guarantee that the printed design on your case will not peel,
-          crack, or fade under normal use for five years from delivery. If a
-          covered printing issue occurs, contact us with your order number and
-          photos. We will replace the case or refund the purchase price, at our
-          option.
+          We want every case to arrive in the condition you expect. If your case
+          has a manufacturing or printing defect, arrives damaged, or is not the
+          model, material, finish, or design you ordered, contact us within 30
+          days of delivery with your order number and clear photos.
         </p>
         <p>
-          This guarantee does not cover scratches, scuffs, drops, impacts,
-          damage from misuse or harsh chemicals, normal wear and tear, or damage
-          to the phone itself. It is in addition to any rights you have under
-          mandatory consumer law.
+          If we confirm the problem, we will replace the case or refund you, at
+          our option, and we cover return shipping where applicable. This
+          section is in addition to, and does not limit, any mandatory consumer
+          rights you have where you live. Our{" "}
+          <Link href="/refund-policy" className={legalLinkClass}>
+            Refund &amp; Returns Policy
+          </Link>{" "}
+          explains the process.
         </p>
       </LegalSection>
 
@@ -214,7 +217,7 @@ const TermsPage = () => {
 
       <LegalSection title="11. Disclaimers">
         <p>
-          Except for the express guarantees in these Terms, the website and
+          Except for the express commitments in these Terms, the website and
           products are provided on an “as available” and “as is” basis to the
           fullest extent permitted by law. A phone case can help protect your
           device, but no case can prevent every possible drop or impact, and we

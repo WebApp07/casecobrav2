@@ -97,9 +97,10 @@ const ThankYou = () => {
             </h4>
             <p className="mt-2 text-sm text-zinc-600">
               We at customizephonecase believe that a phone case doesn't only
-              need to look good, but also last you for the years to come. We
-              offer a 5-year print guarantee: If your case isn't of the highest
-              quality, we'll replace it for free.
+              need to look good, but also last you for the years to come. Every
+              case is made to order. If it arrives defective, damaged, or not
+              what you ordered, contact us within 30 days and we&apos;ll replace
+              it or refund you.
             </p>
           </div>
         </div>

@@ -38,8 +38,8 @@ export default function Home() {
                     High-quality, durable material
                   </li>
                   <li className="flex gap-1.5 items-center text-left">
-                    <Check className="h-5 w-5 shrink-0 text-green-600" />5 year
-                    print guarantee
+                    <Check className="h-5 w-5 shrink-0 text-green-600" />
+                    Silicone or polycarbonate options
                   </li>
                   <li className="flex gap-1.5 items-center text-left">
                     <Check className="h-5 w-5 shrink-0 text-green-600" />
@@ -150,8 +150,8 @@ export default function Home() {
               Wireless-charging compatible on supported iPhone models{" "}
             </li>
             <li className="w-fit">
-              <Check className="h-5 w-5 text-green-600 inline mr-1.5" /> 5-year
-              print guarantee
+              <Check className="h-5 w-5 text-green-600 inline mr-1.5" />
+              30-day returns on unused cases
             </li>
 
             <div className="flex justify-center">
