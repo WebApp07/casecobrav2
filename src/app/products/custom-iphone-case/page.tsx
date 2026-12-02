@@ -15,7 +15,6 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
-  Star,
   Truck,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -301,20 +300,6 @@ const ProductPage = () => {
               Pick your model, choose the material and finish, and we will print
               your image in crisp, lasting detail.
             </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <div className="flex gap-0.5" aria-hidden="true">
-                <Star className="h-4 w-4 fill-green-600 text-green-600" />
-                <Star className="h-4 w-4 fill-green-600 text-green-600" />
-                <Star className="h-4 w-4 fill-green-600 text-green-600" />
-                <Star className="h-4 w-4 fill-green-600 text-green-600" />
-                <Star className="h-4 w-4 fill-green-600 text-green-600" />
-              </div>
-              <p className="text-sm text-zinc-600">
-                <span className="font-semibold text-gray-900">1,250</span> happy
-                customers
-              </p>
-            </div>
 
             <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
               <div className="flex flex-wrap items-end gap-x-2">

@@ -1,12 +1,12 @@
 "use client";
 
 import { HTMLAttributes, useEffect, useRef, useState } from "react";
-import MaxWidthWrapper from "./MaxWidthWrapper";
 import { useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Phone from "./Phone";
+import MaxWidthWrapper from "./MaxWidthWrapper";
 
-const PHONES = [
+const EXAMPLE_DESIGNS = [
   "/testimonials/1.jpg",
   "/testimonials/2.jpg",
   "/testimonials/3.jpg",
@@ -29,15 +29,15 @@ function splitArray<T>(array: Array<T>, numParts: number) {
   return result;
 }
 
-function ReviewColumn({
-  reviews,
+function DesignColumn({
+  designs,
   className,
-  reviewClassName,
+  designClassName,
   msPerPixel = 0,
 }: {
-  reviews: string[];
+  designs: string[];
   className?: string;
-  reviewClassName?: (reviewIndex: number) => string;
+  designClassName?: (designIndex: number) => string;
   msPerPixel?: number;
 }) {
   const columnRef = useRef<HTMLDivElement | null>(null);
@@ -64,10 +64,10 @@ function ReviewColumn({
       className={cn("animate-marquee space-y-8 py-4", className)}
       style={{ "--marquee-duration": duration } as React.CSSProperties}
     >
-      {reviews.concat(reviews).map((imgSrc, reviewIndex) => (
-        <Review
-          key={reviewIndex}
-          className={reviewClassName?.(reviewIndex % reviews.length)}
+      {designs.concat(designs).map((imgSrc, designIndex) => (
+        <Design
+          key={designIndex}
+          className={designClassName?.(designIndex % designs.length)}
           imgSrc={imgSrc}
         />
       ))}
@@ -75,11 +75,11 @@ function ReviewColumn({
   );
 }
 
-interface ReviewProps extends HTMLAttributes<HTMLDivElement> {
+interface DesignProps extends HTMLAttributes<HTMLDivElement> {
   imgSrc: string;
 }
 
-function Review({ imgSrc, className, ...props }: ReviewProps) {
+function Design({ imgSrc, className, ...props }: DesignProps) {
   const POSSIBLE_ANIMATION_DELAYS = [
     "0s",
     "0.1s",
@@ -108,10 +108,10 @@ function Review({ imgSrc, className, ...props }: ReviewProps) {
   );
 }
 
-function ReviewGrid() {
+function DesignGrid() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.4 });
-  const columns = splitArray(PHONES, 3);
+  const columns = splitArray(EXAMPLE_DESIGNS, 3);
   const column1 = columns[0];
   const column2 = columns[1];
   const column3 = splitArray(columns[2], 2);
@@ -119,30 +119,30 @@ function ReviewGrid() {
   return (
     <div
       ref={containerRef}
-      className="relative -mx-4 mt-16 grid h-[49rem] max-h-[150vh] grid-cols-1 items-start gap-8 overflow-hidden px-4 sm:mt-20 md:grid-cols-2 lg:grid-cols-3"
+      className="relative -mx-4 grid h-[49rem] max-h-[150vh] grid-cols-1 items-start gap-8 overflow-hidden px-4 md:grid-cols-2 lg:grid-cols-3"
     >
       {isInView ? (
         <>
-          <ReviewColumn
-            reviews={[...column1, ...column3.flat(), ...column2]}
-            reviewClassName={(reviewIndex) =>
+          <DesignColumn
+            designs={[...column1, ...column3.flat(), ...column2]}
+            designClassName={(designIndex) =>
               cn({
-                "md:hidden": reviewIndex >= column1.length + column3[0].length,
-                "lg:hidden": reviewIndex >= column1.length,
+                "md:hidden": designIndex >= column1.length + column3[0].length,
+                "lg:hidden": designIndex >= column1.length,
               })
             }
             msPerPixel={10}
           />
-          <ReviewColumn
-            reviews={[...column2, ...column3[1]]}
+          <DesignColumn
+            designs={[...column2, ...column3[1]]}
             className="hidden md:block"
-            reviewClassName={(reviewIndex) =>
-              reviewIndex >= column2.length ? "lg:hidden" : ""
+            designClassName={(designIndex) =>
+              designIndex >= column2.length ? "lg:hidden" : ""
             }
             msPerPixel={15}
           />
-          <ReviewColumn
-            reviews={column3.flat()}
+          <DesignColumn
+            designs={column3.flat()}
             className="hidden md:block"
             msPerPixel={10}
           />
@@ -154,16 +154,10 @@ function ReviewGrid() {
   );
 }
 
-export function Reviews() {
+export function ExampleDesigns() {
   return (
     <MaxWidthWrapper className="relative max-w-5xl">
-      <img
-        aria-hidden="true"
-        src="/what-people-are-buying.png"
-        className="absolute select-none hidden xl:block -left-32 top-1/3"
-      />
-
-      <ReviewGrid />
+      <DesignGrid />
     </MaxWidthWrapper>
   );
 }
