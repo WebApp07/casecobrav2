@@ -12,4 +12,4 @@ export const PRODUCT_PRICES = {
   },
 } as const;
 
-export const BASE_PRICE = 1;
+export const BASE_PRICE = 29.99;
