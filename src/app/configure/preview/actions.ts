@@ -73,6 +73,11 @@ export const createCheckoutSession = async ({
     shipping_address_collection: {
       allowed_countries: SHIPPING_COUNTRY_CODES,
     },
+    // Stripe Tax calculates from the shipping address and your active tax
+    // registrations in the Stripe Dashboard. Without registrations, tax is $0.
+    automatic_tax: {
+      enabled: true,
+    },
     metadata: {
       orderId: order.id,
       ...(user?.id ? { userId: user.id } : {}),
@@ -82,9 +87,11 @@ export const createCheckoutSession = async ({
         price_data: {
           currency: "USD",
           unit_amount: price,
+          tax_behavior: "exclusive",
           product_data: {
             name: "Custom iPhone Case",
             images: [configuration.imageUrl],
+            tax_code: "txcd_99999999", // General - Tangible Goods
           },
         },
         quantity: 1,

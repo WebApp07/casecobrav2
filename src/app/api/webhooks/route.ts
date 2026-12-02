@@ -97,6 +97,12 @@ export async function POST(req: Request) {
         where: { id: orderId },
         data: {
           isPaid: true,
+          // Store the amount actually charged, including any tax calculated
+          // by Stripe Tax at checkout.
+          amount:
+            session.amount_total != null
+              ? session.amount_total / 100
+              : order.amount,
           user: { connect: { id: orderUserId } },
           shippingAddress: {
             create: {
