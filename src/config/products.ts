@@ -12,4 +12,5 @@ export const PRODUCT_PRICES = {
   },
 } as const;
 
-export const BASE_PRICE = 29.99;
+// All prices are stored in cents. 29_99 = $29.99.
+export const BASE_PRICE = 29_99;
