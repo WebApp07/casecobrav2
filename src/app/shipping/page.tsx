@@ -5,6 +5,7 @@ import {
   LegalSection,
   legalLinkClass,
 } from "@/components/legal/LegalPage";
+import { SHIPPING_COUNTRIES } from "@/config/shipping";
 import { constructMetadata } from "@/lib/utils";
 
 export const metadata: Metadata = constructMetadata({
@@ -60,6 +61,16 @@ const ShippingPage = () => {
           an apartment or unit number where applicable. We cannot deliver to an
           address that is missing information.
         </p>
+        <div className="mt-5 rounded-xl border border-gray-200 bg-white p-4 sm:p-5">
+          <p className="text-sm font-semibold text-gray-900">
+            Countries available at checkout
+          </p>
+          <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
+            {SHIPPING_COUNTRIES.map((country) => (
+              <li key={country.code}>{country.name}</li>
+            ))}
+          </ul>
+        </div>
       </LegalSection>
 
       <LegalSection title="2. Shipping costs">

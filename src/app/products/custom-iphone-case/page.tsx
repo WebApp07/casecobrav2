@@ -1,6 +1,7 @@
 import MaxWidthWrapper from "@/components/MaxWidthWrapper";
 import { buttonVariants } from "@/components/ui/button";
 import { BASE_PRICE, PRODUCT_PRICES } from "@/config/products";
+import { SHIPPING_COUNTRY_CODES } from "@/config/shipping";
 import { SITE_URL } from "@/lib/site";
 import { constructMetadata, formatPrice } from "@/lib/utils";
 import {
@@ -48,43 +49,6 @@ export const metadata: Metadata = {
   },
 };
 
-const shippingCountries = [
-  "US",
-  "CA",
-  "GB",
-  "AT",
-  "BE",
-  "BG",
-  "HR",
-  "CY",
-  "CZ",
-  "DK",
-  "EE",
-  "FI",
-  "FR",
-  "DE",
-  "GR",
-  "HU",
-  "IE",
-  "IT",
-  "LV",
-  "LT",
-  "LU",
-  "MT",
-  "NL",
-  "PL",
-  "PT",
-  "RO",
-  "SK",
-  "SI",
-  "ES",
-  "SE",
-  "NO",
-  "CH",
-  "IS",
-  "LI",
-];
-
 const productJsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -121,7 +85,7 @@ const productJsonLd = {
         value: "0.00",
         currency: "USD",
       },
-      shippingDestination: shippingCountries.map((country) => ({
+      shippingDestination: SHIPPING_COUNTRY_CODES.map((country) => ({
         "@type": "DefinedRegion",
         addressCountry: country,
       })),
@@ -143,7 +107,7 @@ const productJsonLd = {
     },
     hasMerchantReturnPolicy: {
       "@type": "MerchantReturnPolicy",
-      applicableCountry: shippingCountries,
+      applicableCountry: SHIPPING_COUNTRY_CODES,
       returnPolicyCategory:
         "https://schema.org/MerchantReturnFiniteReturnWindow",
       merchantReturnDays: 30,

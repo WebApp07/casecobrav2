@@ -1,6 +1,7 @@
 "use server";
 
 import { BASE_PRICE, PRODUCT_PRICES } from "@/config/products";
+import { SHIPPING_COUNTRY_CODES } from "@/config/shipping";
 import { db } from "@/db";
 import { stripe } from "@/lib/stripe";
 import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
@@ -70,46 +71,7 @@ export const createCheckoutSession = async ({
     mode: "payment",
     ...(user?.email ? { customer_email: user.email } : {}),
     shipping_address_collection: {
-      allowed_countries: [
-        // North America
-        "US",
-        "CA",
-        // United Kingdom
-        "GB",
-        // European Union
-        "AT",
-        "BE",
-        "BG",
-        "HR",
-        "CY",
-        "CZ",
-        "DK",
-        "EE",
-        "FI",
-        "FR",
-        "DE",
-        "GR",
-        "HU",
-        "IE",
-        "IT",
-        "LV",
-        "LT",
-        "LU",
-        "MT",
-        "NL",
-        "PL",
-        "PT",
-        "RO",
-        "SK",
-        "SI",
-        "ES",
-        "SE",
-        // EFTA
-        "IS",
-        "LI",
-        "NO",
-        "CH",
-      ],
+      allowed_countries: SHIPPING_COUNTRY_CODES,
     },
     metadata: {
       orderId: order.id,
