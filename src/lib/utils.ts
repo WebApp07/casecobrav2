@@ -41,6 +41,9 @@ export function constructMetadata({
       description,
       images: [image],
     },
+    verification: {
+      google: "E9HECTFX1I8VB_qpXv7gk3W13DmbtUO90Xd_-w64Wtw",
+    },
     icons,
     metadataBase: new URL(SITE_URL),
   };

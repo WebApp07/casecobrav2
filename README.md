@@ -20,6 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## Google Analytics
+
+Google Analytics 4 is loaded only in production and only when a valid
+measurement ID is configured. Add the following environment variable locally
+and in your hosting provider:
+
+```bash
+NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+```
+
+The measurement ID is public by design; do not use a secret or API key here.
+The analytics integration also disables Google signals and ad personalization.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

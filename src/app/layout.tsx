@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Toaster } from "sonner";
 import Providers from "@/components/Providers";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { constructMetadata } from "@/lib/utils";
 
 const recursive = Recursive({ subsets: ["latin"] });
@@ -27,6 +28,7 @@ export default function RootLayout({
           <Footer />
         </main>
         <Toaster />
+        <GoogleAnalytics />
       </body>
     </html>
   );
