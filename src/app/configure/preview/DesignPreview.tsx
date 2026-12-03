@@ -36,9 +36,16 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
   const { mutate: createPaymentSession, isPending } = useMutation({
     mutationKey: ["get-checkout-session"],
     mutationFn: (args: { configId: string }) => createCheckoutSession(args),
-    onSuccess: ({ url }) => {
-      if (url) router.push(url);
-      else throw new Error("Unable to retrieve payment URL.");
+    onSuccess: ({ url, error }) => {
+      if (url) {
+        router.push(url);
+        return;
+      }
+
+      toast.error("Checkout unavailable", {
+        description:
+          error ?? "Unable to retrieve a payment link. Please try again.",
+      });
     },
     onError: (error) => {
       toast.error("Something went wrong", {
