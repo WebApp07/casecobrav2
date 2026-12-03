@@ -10,16 +10,27 @@ import { useMutation } from "@tanstack/react-query";
 import { ArrowRight, Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import Confetti from "react-dom-confetti";
-import { createCheckoutSession } from "./actions";
-import { useRouter } from "next/navigation";
+import { createPayPalCheckout } from "./paypal-actions";
 import Link from "next/link";
 import { toast } from "sonner";
 
-const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
-  const router = useRouter();
+const DesignPreview = ({
+  configuration,
+  paymentMessage,
+}: {
+  configuration: Configuration;
+  paymentMessage?: string;
+}) => {
   const { id } = configuration;
   const [showConfetti, setShowConfetti] = useState<boolean>(false);
   useEffect(() => setShowConfetti(true));
+  useEffect(() => {
+    if (paymentMessage) {
+      toast.error("Payment not completed", {
+        description: paymentMessage,
+      });
+    }
+  }, [paymentMessage]);
 
   const { color, model, finish, material, magsafeCharger } = configuration;
 
@@ -34,11 +45,11 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
     totalPrice += PRODUCT_PRICES.accessories.magsafeCharger;
 
   const { mutate: createPaymentSession, isPending } = useMutation({
-    mutationKey: ["get-checkout-session"],
-    mutationFn: (args: { configId: string }) => createCheckoutSession(args),
+    mutationKey: ["get-paypal-checkout"],
+    mutationFn: (args: { configId: string }) => createPayPalCheckout(args),
     onSuccess: ({ url, error }) => {
       if (url) {
-        router.push(url);
+        window.location.assign(url);
         return;
       }
 
@@ -168,14 +179,14 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
               <Button
                 isLoading={isPending}
                 disabled={isPending}
-                loadingText="Secure checkout powered by Stripe"
+                loadingText="Redirecting to PayPal..."
                 onClick={() => handleCheckout()}
                 className="px-4 sm:px-6 lg:px-8"
               >
                 Check out <ArrowRight className="h-4 w-4 ml-1.5 inline" />
               </Button>
               <p className="mt-4 max-w-sm text-right text-xs leading-5 text-zinc-500">
-                Free shipping to the US, Canada, UK and most of Europe.
+                Free shipping to 34 countries across North America and Europe.
                 Estimated delivery 7–14 business days. 30-day returns — see our{" "}
                 <Link
                   href="/refund-policy"
@@ -183,7 +194,9 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
                 >
                   Refund &amp; Returns Policy
                 </Link>
-                . By checking out, you agree to our{" "}
+                . You&apos;ll be redirected to PayPal to pay securely. You can
+                use PayPal or, where available, a debit/credit card. By
+                checking out, you agree to our{" "}
                 <Link
                   href="/terms"
                   className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"

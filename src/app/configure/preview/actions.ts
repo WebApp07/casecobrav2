@@ -1,5 +1,10 @@
 "use server";
 
+// Stripe checkout is temporarily disabled while the live Stripe account is
+// being activated. DesignPreview.tsx currently uses paypal-actions.ts.
+// To re-enable Stripe later, switch the import in DesignPreview.tsx back to
+// this file.
+
 import { BASE_PRICE, PRODUCT_PRICES } from "@/config/products";
 import { SHIPPING_COUNTRY_CODES } from "@/config/shipping";
 import { db } from "@/db";

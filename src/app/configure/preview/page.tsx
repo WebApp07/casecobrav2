@@ -9,7 +9,7 @@ interface PageProps {
 }
 
 const Page = async ({ searchParams }: PageProps) => {
-  const { id } = searchParams;
+  const { id, paymentCancelled, paymentError } = searchParams;
   if (!id || typeof id !== "string") {
     return notFound();
   }
@@ -22,6 +22,18 @@ const Page = async ({ searchParams }: PageProps) => {
     return notFound();
   }
 
-  return <DesignPreview configuration={configuration} />;
+  const paymentMessage =
+    typeof paymentError === "string"
+      ? paymentError
+      : paymentCancelled === "1"
+        ? "PayPal payment was cancelled. You can try again when you're ready."
+        : undefined;
+
+  return (
+    <DesignPreview
+      configuration={configuration}
+      paymentMessage={paymentMessage}
+    />
+  );
 };
 export default Page;

@@ -118,7 +118,7 @@ const TermsPage = () => {
           charges are added at checkout where required.
         </p>
         <p>
-          Payments are processed securely by Stripe. We do not receive or store
+          Payments are processed securely by PayPal. We do not receive or store
           your full card number. By placing an order, you authorize us and our
           payment processor to charge the total shown at checkout.
         </p>
@@ -208,7 +208,7 @@ const TermsPage = () => {
       <LegalSection title="10. Third-party services">
         <p>
           We use trusted third parties to run the store, including Kinde for
-          account sign-in, UploadThing for image uploads, Stripe for payments,
+          account sign-in, UploadThing for image uploads, PayPal for payments,
           Resend for transactional email, and hosting providers. Their services
           are subject to their own terms and privacy policies. We are not
           responsible for third-party websites that we link to.

@@ -62,7 +62,7 @@ const PrivacyPage = () => {
           </li>
           <li>
             <strong className="font-semibold text-gray-900">Payment information.</strong>{" "}
-            Payments are processed by Stripe. We receive confirmation of
+            Payments are processed by PayPal. We receive confirmation of
             payment and limited transaction details, but we do not store your
             full card number.
           </li>
@@ -139,7 +139,7 @@ const PrivacyPage = () => {
         <LegalList>
           <li>
             <strong className="font-semibold text-gray-900">Service providers.</strong>{" "}
-            Kinde (account authentication), UploadThing (image hosting), Stripe
+            Kinde (account authentication), UploadThing (image hosting), PayPal
             (payments), Resend (transactional and contact email), and our
             hosting and database providers.
           </li>
