@@ -37,9 +37,6 @@ export const SHIPPING_COUNTRIES = [
   { code: "LI", name: "Liechtenstein" },
   { code: "NO", name: "Norway" },
   { code: "CH", name: "Switzerland" },
-
-  // AFRICA
-  { code: "MR", name: "Morocco" },
 ] as const;
 
 export type ShippingCountryCode = (typeof SHIPPING_COUNTRIES)[number]["code"];
