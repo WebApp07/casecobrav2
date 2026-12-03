@@ -1,13 +1,13 @@
 import OrderReceivedEmail from "@/components/emails/OrderReceivedEmail";
 import { SHIPPING_COUNTRY_CODES } from "@/config/shipping";
 import { db } from "@/db";
+import { getBaseUrlFromHeaders } from "@/lib/base-url";
 import {
   capturePayPalOrder,
   getPayPalOrder,
   PayPalOrder,
 } from "@/lib/paypal";
 import { createPaymentToken } from "@/lib/payment-token";
-import { SITE_URL } from "@/lib/site";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
@@ -15,10 +15,6 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const SHIPPING_COUNTRY_CODE_SET = new Set<string>(SHIPPING_COUNTRY_CODES);
 
 export const dynamic = "force-dynamic";
-
-function getSiteUrl() {
-  return (process.env.NEXT_PUBLIC_SERVER_URL || SITE_URL).replace(/\/+$/, "");
-}
 
 function getCaptureDetails(paypalOrder: PayPalOrder) {
   const unit = paypalOrder.purchase_units?.[0];
@@ -39,7 +35,7 @@ export async function GET(
 ) {
   const { orderId, configId } = params;
   const paypalOrderId = new URL(req.url).searchParams.get("token");
-  const siteUrl = getSiteUrl();
+  const siteUrl = getBaseUrlFromHeaders(req.headers);
 
   const errorRedirect = (message: string) =>
     NextResponse.redirect(

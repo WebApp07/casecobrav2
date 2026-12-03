@@ -2,10 +2,11 @@
 
 import { BASE_PRICE, PRODUCT_PRICES } from "@/config/products";
 import { db } from "@/db";
+import { getBaseUrlFromHeaders } from "@/lib/base-url";
 import { createPayPalOrder } from "@/lib/paypal";
-import { SITE_URL } from "@/lib/site";
 import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
 import { Order } from "@prisma/client";
+import { headers } from "next/headers";
 
 export type PayPalCheckoutResult = {
   url?: string;
@@ -92,9 +93,7 @@ export const createPayPalCheckout = async ({
     });
   }
 
-  const siteUrl = (
-    process.env.NEXT_PUBLIC_SERVER_URL || SITE_URL
-  ).replace(/\/+$/, "");
+  const siteUrl = getBaseUrlFromHeaders(headers());
 
   try {
     const paypalOrder = await createPayPalOrder({

@@ -125,6 +125,13 @@ const DesignPreview = ({
             </div>
           </div>
 
+          {paymentMessage ? (
+            <div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              <p className="font-medium">Payment not completed</p>
+              <p className="mt-1">{paymentMessage}</p>
+            </div>
+          ) : null}
+
           <div className="mt-8">
             <div className="bg-gray-50 p-6 sm:rounded-lg sm:p-8">
               <div className="flow-root text-sm">
