@@ -40,7 +40,6 @@ export function constructMetadata({
       title,
       description,
       images: [image],
-      creator: "@aminezouguig",
     },
     icons,
     metadataBase: new URL(SITE_URL),
