@@ -36,6 +36,23 @@ These IDs are public by design — they are sent to the browser to load the tag.
 Do not put secret keys or API tokens in `NEXT_PUBLIC_*` variables. The
 analytics integration also disables Google signals and ad personalization.
 
+## Pinterest product feed
+
+The static Pinterest catalog feed is served at:
+
+<https://www.customizephonecase.com/pinterest-feed.xml>
+
+Its source is [`public/pinterest-feed.xml`](public/pinterest-feed.xml). It
+contains one listing for the Custom iPhone Case at the `$29.99` base price,
+with availability permanently set to `in stock` because every case is made to
+order. Update `g:price` or `g:availability` in that file if those details
+change.
+
+The feed's main image is the 1000×1500 image at
+`public/pinterest/custom-iphone-case-horse.jpg`, cropped from
+`public/products/custom-iphone-case-3.jpg` to meet Pinterest's 2:3 image
+recommendation.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

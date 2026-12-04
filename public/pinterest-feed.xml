@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>customizephonecase - Custom iPhone Case</title>
+    <link>https://www.customizephonecase.com/products/custom-iphone-case</link>
+    <description>Personalized photo iPhone cases, made to order and shipped free.</description>
+
+    <item>
+      <g:id>custom-iphone-case</g:id>
+      <title>Custom iPhone Case - Personalized Photo Case</title>
+      <description>Turn your favorite photo into a made-to-order iPhone case. Choose from 36 iPhone models, silicone or soft polycarbonate, and a smooth or textured finish. Optional MagSafe wireless charger. Base price $29.99; free standard shipping. Most orders arrive within 7-14 business days.</description>
+      <link>https://www.customizephonecase.com/products/custom-iphone-case</link>
+      <g:image_link>https://www.customizephonecase.com/pinterest/custom-iphone-case-horse.jpg</g:image_link>
+      <g:additional_image_link>https://www.customizephonecase.com/products/custom-iphone-case-1.jpg</g:additional_image_link>
+      <g:additional_image_link>https://www.customizephonecase.com/products/custom-iphone-case-2.jpg</g:additional_image_link>
+      <g:additional_image_link>https://www.customizephonecase.com/products/custom-iphone-case-3.jpg</g:additional_image_link>
+      <g:price>29.99 USD</g:price>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>customizephonecase</g:brand>
+      <g:google_product_category>2353</g:google_product_category>
+      <g:product_type>Electronics &gt; Mobile Phone Accessories &gt; Custom iPhone Cases</g:product_type>
+      <g:free_shipping_label>true</g:free_shipping_label>
+      <g:free_shipping_limit>0 USD</g:free_shipping_limit>
+    </item>
+  </channel>
+</rss>
