@@ -22,16 +22,19 @@ This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-opti
 
 ## Google Analytics
 
-Google Analytics 4 is loaded only in production and only when a valid
-measurement ID is configured. Add the following environment variable locally
+Google Analytics 4 and Google Ads purchase tracking are loaded only in
+production and only when valid IDs are configured. Add these variables locally
 and in your hosting provider:
 
 ```bash
 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+NEXT_PUBLIC_GOOGLE_ADS_ID=AW-XXXXXXXXXX
+NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL=XXXXXXXXXXXX
 ```
 
-The measurement ID is public by design; do not use a secret or API key here.
-The analytics integration also disables Google signals and ad personalization.
+These IDs are public by design — they are sent to the browser to load the tag.
+Do not put secret keys or API tokens in `NEXT_PUBLIC_*` variables. The
+analytics integration also disables Google signals and ad personalization.
 
 ## Learn More
 

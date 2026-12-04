@@ -4,7 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { getPaymentStatus } from "./actions";
 import { useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { formatPrice } from "@/lib/utils";
+import { trackGoogleAdsPurchase } from "@/lib/google-ads";
 import PhonePreview from "@/components/PhonePreview";
 
 const ThankYou = () => {
@@ -22,6 +24,21 @@ const ThankYou = () => {
     refetchInterval: (query) =>
       query.state.data === false ? 1500 : false,
   });
+
+  const trackedOrderId = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!data || trackedOrderId.current === data.id) {
+      return;
+    }
+
+    trackedOrderId.current = data.id;
+
+    trackGoogleAdsPurchase({
+      orderId: data.id,
+      value: data.amount,
+    });
+  }, [data]);
 
   if (isError) {
     return (
