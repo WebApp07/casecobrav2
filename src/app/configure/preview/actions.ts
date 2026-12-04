@@ -1,13 +1,9 @@
 "use server";
 
-// Stripe checkout is temporarily disabled while the live Stripe account is
-// being activated. DesignPreview.tsx currently uses paypal-actions.ts.
-// To re-enable Stripe later, switch the import in DesignPreview.tsx back to
-// this file.
-
 import { BASE_PRICE, PRODUCT_PRICES } from "@/config/products";
 import { SHIPPING_COUNTRY_CODES } from "@/config/shipping";
 import { db } from "@/db";
+import { SITE_URL } from "@/lib/site";
 import { stripe } from "@/lib/stripe";
 import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
 import { Order } from "@prisma/client";
@@ -92,10 +88,12 @@ export const createCheckoutSession = async ({
     });
   }
 
+  const siteUrl = SITE_URL.replace(/\/+$/, "");
+
   try {
     const stripeSession = await stripe.checkout.sessions.create({
-      success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/thank-you?orderId=${order.id}&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/configure/preview?id=${configuration.id}`,
+      success_url: `${siteUrl}/thank-you?orderId=${order.id}&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${siteUrl}/configure/preview?id=${configuration.id}&paymentCancelled=1`,
       payment_method_types: ["card"],
       mode: "payment",
       ...(user?.email ? { customer_email: user.email } : {}),

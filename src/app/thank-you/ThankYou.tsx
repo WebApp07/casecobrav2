@@ -13,12 +13,10 @@ const ThankYou = () => {
   const searchParams = useSearchParams();
   const orderId = searchParams.get("orderId") || "";
   const sessionId = searchParams.get("session_id") || undefined;
-  const paymentToken = searchParams.get("paymentToken") || undefined;
 
   const { data, isError } = useQuery({
-    queryKey: ["get-payment-status", orderId, sessionId, paymentToken],
-    queryFn: async () =>
-      await getPaymentStatus({ orderId, sessionId, paymentToken }),
+    queryKey: ["get-payment-status", orderId, sessionId],
+    queryFn: async () => await getPaymentStatus({ orderId, sessionId }),
     retry: 3,
     retryDelay: 500,
     refetchInterval: (query) =>

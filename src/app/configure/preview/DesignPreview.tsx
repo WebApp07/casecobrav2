@@ -10,7 +10,7 @@ import { useMutation } from "@tanstack/react-query";
 import { ArrowRight, Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import Confetti from "react-dom-confetti";
-import { createPayPalCheckout } from "./paypal-actions";
+import { createCheckoutSession } from "./actions";
 import Link from "next/link";
 import { toast } from "sonner";
 
@@ -45,8 +45,8 @@ const DesignPreview = ({
     totalPrice += PRODUCT_PRICES.accessories.magsafeCharger;
 
   const { mutate: createPaymentSession, isPending } = useMutation({
-    mutationKey: ["get-paypal-checkout"],
-    mutationFn: (args: { configId: string }) => createPayPalCheckout(args),
+    mutationKey: ["get-checkout-session"],
+    mutationFn: (args: { configId: string }) => createCheckoutSession(args),
     onSuccess: ({ url, error }) => {
       if (url) {
         window.location.assign(url);
@@ -186,7 +186,7 @@ const DesignPreview = ({
               <Button
                 isLoading={isPending}
                 disabled={isPending}
-                loadingText="Redirecting to PayPal..."
+                loadingText="Redirecting to Stripe..."
                 onClick={() => handleCheckout()}
                 className="px-4 sm:px-6 lg:px-8"
               >
@@ -201,9 +201,8 @@ const DesignPreview = ({
                 >
                   Refund &amp; Returns Policy
                 </Link>
-                . You&apos;ll be redirected to PayPal to pay securely. You can
-                use PayPal or, where available, a debit/credit card. By
-                checking out, you agree to our{" "}
+                . You&apos;ll be redirected to Stripe to pay securely with your
+                debit or credit card. By checking out, you agree to our{" "}
                 <Link
                   href="/terms"
                   className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"

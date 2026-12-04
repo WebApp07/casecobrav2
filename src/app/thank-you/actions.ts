@@ -1,18 +1,15 @@
 "use server";
 
 import { db } from "@/db";
-import { verifyPaymentToken } from "@/lib/payment-token";
 import { stripe } from "@/lib/stripe";
 import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
 
 export const getPaymentStatus = async ({
   orderId,
   sessionId,
-  paymentToken,
 }: {
   orderId: string;
   sessionId?: string;
-  paymentToken?: string;
 }) => {
   if (!orderId) throw new Error("This order does not exist.");
 
@@ -34,16 +31,16 @@ export const getPaymentStatus = async ({
   const isOwner = Boolean(user?.id && order.userId === user.id);
 
   if (!isOwner) {
-    if (sessionId) {
-      const session = await stripe.checkout.sessions.retrieve(sessionId);
+    if (!sessionId) {
+      throw new Error("This order could not be verified.");
+    }
 
-      if (
-        session.metadata?.orderId !== orderId ||
-        session.payment_status !== "paid"
-      ) {
-        throw new Error("This order could not be verified.");
-      }
-    } else if (!paymentToken || !verifyPaymentToken(orderId, paymentToken)) {
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+
+    if (
+      session.metadata?.orderId !== orderId ||
+      session.payment_status !== "paid"
+    ) {
       throw new Error("This order could not be verified.");
     }
   }

@@ -26,7 +26,7 @@ const Page = async ({ searchParams }: PageProps) => {
     typeof paymentError === "string"
       ? paymentError
       : paymentCancelled === "1"
-        ? "PayPal payment was cancelled. You can try again when you're ready."
+        ? "Payment was cancelled. You can try again when you're ready."
         : undefined;
 
   return (

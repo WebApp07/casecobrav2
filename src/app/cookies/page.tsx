@@ -44,9 +44,9 @@ const CookiePolicyPage = () => {
           </li>
           <li>
             <strong className="font-semibold text-gray-900">Checkout and fraud-prevention cookies.</strong>{" "}
-            PayPal may set cookies on its own checkout pages to process payments
-            securely, prevent fraud, and remember your checkout session. PayPal
-            may also use cookies on its own domains.
+            Stripe may set cookies during checkout to process payments securely,
+            prevent fraud, and remember your checkout session. Stripe may also
+            use cookies on its own domains.
           </li>
           <li>
             <strong className="font-semibold text-gray-900">Security and load-balancing cookies.</strong>{" "}
@@ -74,7 +74,7 @@ const CookiePolicyPage = () => {
 
       <LegalSection title="4. Third-party services">
         <p>
-          Kinde and PayPal may set cookies as part of the services they provide
+          Kinde and Stripe may set cookies as part of the services they provide
           to us. Their use of cookies is governed by their own privacy and
           cookie policies. We do not control cookies set by third parties on
           their own websites, and we do not receive advertising profiles from
