@@ -31,22 +31,15 @@ const ThankYou = () => {
 
     trackedOrderId.current = data.id;
 
-    // ⚠️ CHECK THIS LINE before deploying:
-    // If formatPrice(amount) shows "$1.09" and formatPrice does `amount / 100`,
-    // then data.amount is CENTS (109) and this / 100 is CORRECT.
-    // If getPaymentStatus already returns dollars (1.09), remove the / 100.
-    const dollarAmount = data.amount / 100;
-
     trackGoogleAdsPurchase({
       orderId: data.id,
-      value: dollarAmount,
+      value: data.amount, // ← already in dollars, no conversion needed
     });
 
-    // GA4 purchase event (so Google Analytics shows sales too)
     // @ts-ignore
     window.gtag?.("event", "purchase", {
       transaction_id: data.id,
-      value: dollarAmount,
+      value: data.amount,
       currency: "USD",
     });
   }, [data]);
