@@ -19,8 +19,7 @@ const ThankYou = () => {
     queryFn: async () => await getPaymentStatus({ orderId, sessionId }),
     retry: 3,
     retryDelay: 500,
-    refetchInterval: (query) =>
-      query.state.data === false ? 1500 : false,
+    refetchInterval: (query) => (query.state.data === false ? 1500 : false),
   });
 
   const trackedOrderId = useRef<string | null>(null);
@@ -32,9 +31,23 @@ const ThankYou = () => {
 
     trackedOrderId.current = data.id;
 
+    // ⚠️ CHECK THIS LINE before deploying:
+    // If formatPrice(amount) shows "$1.09" and formatPrice does `amount / 100`,
+    // then data.amount is CENTS (109) and this / 100 is CORRECT.
+    // If getPaymentStatus already returns dollars (1.09), remove the / 100.
+    const dollarAmount = data.amount / 100;
+
     trackGoogleAdsPurchase({
       orderId: data.id,
-      value: data.amount,
+      value: dollarAmount,
+    });
+
+    // GA4 purchase event (so Google Analytics shows sales too)
+    // @ts-ignore
+    window.gtag?.("event", "purchase", {
+      transaction_id: data.id,
+      value: dollarAmount,
+      currency: "USD",
     });
   }, [data]);
 
@@ -140,7 +153,9 @@ const ThankYou = () => {
                   <span className="block">{shippingAddress?.street}</span>
                   <span className="block">
                     {shippingAddress?.city}
-                    {shippingAddress?.state ? `, ${shippingAddress.state}` : ""}{" "}
+                    {shippingAddress?.state
+                      ? `, ${shippingAddress.state}`
+                      : ""}{" "}
                     {shippingAddress?.postalCode}
                   </span>
                   <span className="block">{shippingAddress?.country}</span>
@@ -155,7 +170,9 @@ const ThankYou = () => {
                   <span className="block">{billingAddress?.street}</span>
                   <span className="block">
                     {billingAddress?.city}
-                    {billingAddress?.state ? `, ${billingAddress.state}` : ""}{" "}
+                    {billingAddress?.state
+                      ? `, ${billingAddress.state}`
+                      : ""}{" "}
                     {billingAddress?.postalCode}
                   </span>
                   <span className="block">{billingAddress?.country}</span>
