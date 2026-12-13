@@ -16,4 +16,4 @@ const isPublicUrl = (url: string | undefined): url is string =>
 export const SITE_URL =
   [configuredUrl, vercelProductionUrl, vercelDeploymentUrl]
     .map((url) => url?.replace(/\/+$/, ""))
-    .find(isPublicUrl) ?? "https://customizephonecase.vercel.app";
+    .find(isPublicUrl) ?? "https://www.customizephonecase.com";

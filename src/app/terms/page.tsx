@@ -12,6 +12,7 @@ export const metadata: Metadata = constructMetadata({
   title: "Terms & Conditions | customizephonecase",
   description:
     "The terms and conditions that apply when you shop with Keyversely LLC and customizephonecase.",
+  path: "/terms",
 });
 
 const TermsPage = () => {

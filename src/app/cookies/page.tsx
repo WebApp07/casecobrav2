@@ -12,6 +12,7 @@ export const metadata: Metadata = constructMetadata({
   title: "Cookie Policy | customizephonecase",
   description:
     "How customizephonecase uses cookies and local storage, and how you can control them.",
+  path: "/cookies",
 });
 
 const CookiePolicyPage = () => {

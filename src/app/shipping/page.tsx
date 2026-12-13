@@ -12,6 +12,7 @@ export const metadata: Metadata = constructMetadata({
   title: "Shipping Policy | customizephonecase",
   description:
     "Free shipping to the US, Canada, UK and Europe. Delivery usually takes 7–14 business days for custom phone cases.",
+  path: "/shipping",
 });
 
 const ShippingPage = () => {

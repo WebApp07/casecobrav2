@@ -1,6 +1,11 @@
 import { db } from "@/db";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DesignConfiguration from "./DesignConfiguration";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 interface PageProps {
   searchParams: {

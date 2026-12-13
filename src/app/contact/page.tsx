@@ -10,6 +10,7 @@ export const metadata: Metadata = constructMetadata({
   title: "Contact Us | customizephonecase",
   description:
     "Contact Keyversely LLC for help with an order, custom design, shipping, or return. Email support@keyversely.com or use our contact form.",
+  path: "/contact",
 });
 
 const ContactPage = () => {

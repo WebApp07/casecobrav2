@@ -12,6 +12,7 @@ export const metadata: Metadata = constructMetadata({
   title: "Refund & Returns Policy | customizephonecase",
   description:
     "Our 30-day return window, who pays return shipping, and what we do and do not accept for custom phone cases.",
+  path: "/refund-policy",
 });
 
 const RefundPolicyPage = () => {

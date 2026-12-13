@@ -103,7 +103,7 @@ function Design({ imgSrc, className, ...props }: DesignProps) {
       style={{ animationDelay }}
       {...props}
     >
-      <Phone imgSrc={imgSrc} />
+      <Phone imgSrc={imgSrc} alt="" />
     </div>
   );
 }

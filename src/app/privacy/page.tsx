@@ -12,6 +12,7 @@ export const metadata: Metadata = constructMetadata({
   title: "Privacy Policy | customizephonecase",
   description:
     "How Keyversely LLC collects, uses, and protects your personal information.",
+  path: "/privacy",
 });
 
 const PrivacyPage = () => {

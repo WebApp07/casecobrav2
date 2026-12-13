@@ -17,22 +17,44 @@ export const formatPrice = (price: number) => {
 };
 
 export function constructMetadata({
-  title = "customizephonecase - custom high-quality phone cases",
-  description = "Create custom high-quality phone cases in seconds",
+  title = "Custom iPhone Cases from Your Photos | customizephonecase",
+  description = "Turn your favorite photo into a custom iPhone case. 36 iPhone models, silicone or polycarbonate, free shipping, and 30-day returns. From $29.99.",
   image = "/thumbnail.png",
   icons = "/favicon.ico",
+  path,
+  robots,
+  keywords = [
+    "custom iPhone case",
+    "personalized iPhone case",
+    "photo phone case",
+    "custom phone case",
+    "iPhone case with photo",
+  ],
 }: {
   title?: string;
   description?: string;
   image?: string;
   icons?: string;
+  path?: string;
+  robots?: Metadata["robots"];
+  keywords?: string[];
 } = {}): Metadata {
   return {
     title,
     description,
+    keywords,
+    authors: [{ name: "Keyversely LLC", url: SITE_URL }],
+    creator: "Keyversely LLC",
+    publisher: "Keyversely LLC",
+    robots: robots ?? { index: true, follow: true },
+    alternates: path ? { canonical: path } : undefined,
     openGraph: {
       title,
       description,
+      url: path,
+      siteName: "customizephonecase",
+      locale: "en_US",
+      type: "website",
       images: [{ url: image }],
     },
     twitter: {
