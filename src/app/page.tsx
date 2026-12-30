@@ -5,10 +5,14 @@ import { Icons } from "@/components/Icons";
 import MaxWidthWrapper from "@/components/MaxWidthWrapper";
 import Phone from "@/components/Phone";
 import { buttonVariants } from "@/components/ui/button";
+import { BUSINESS } from "@/config/business";
 import { constructMetadata } from "@/lib/utils";
 import {
   ArrowRight,
+  Building2,
   Check,
+  CreditCard,
+  FileText,
   ImageUp,
   Palette,
   RefreshCw,
@@ -41,9 +45,9 @@ const highlights = [
   },
   {
     icon: RefreshCw,
-    title: "Free shipping and returns",
+    title: "Free shipping & 30-day returns",
     description:
-      "Standard shipping is free, and unused cases can be returned within 30 days.",
+      "Standard shipping is free, and unused cases can be returned within 30 days. Return shipping for change-of-mind returns is paid by the customer.",
   },
 ];
 
@@ -245,6 +249,118 @@ export default function Home() {
                 </p>
               </div>
             ))}
+          </div>
+        </MaxWidthWrapper>
+      </section>
+
+      <section className="border-t border-gray-200 bg-white py-16 sm:py-20">
+        <MaxWidthWrapper>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-wide text-green-700">
+              Shop with confidence
+            </p>
+            <h2 className="mt-2 text-balance text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+              A real store, clear policies, secure checkout
+            </h2>
+            <p className="mt-4 text-base leading-7 text-zinc-600">
+              customizephonecase is operated by {BUSINESS.legalName}, a{" "}
+              {BUSINESS.legalEntityType}. Here is exactly how ordering, payment,
+              shipping, and support work.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            <div className="rounded-2xl border border-gray-200 bg-slate-50 p-6">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 text-green-700">
+                <CreditCard className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 text-base font-semibold text-gray-900">
+                Secure payment
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-zinc-600">
+                Checkout is processed by Stripe over an SSL/TLS-encrypted
+                connection. We accept Visa, Mastercard, American Express, and
+                Discover, and we never store your full card number.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-gray-200 bg-slate-50 p-6">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 text-green-700">
+                <FileText className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 text-base font-semibold text-gray-900">
+                Transparent policies
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-zinc-600">
+                Free standard shipping to 34 countries, estimated delivery in
+                7–14 business days, and 30-day returns on unused cases. Read
+                our{" "}
+                <Link
+                  href="/shipping"
+                  className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                >
+                  Shipping Policy
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/refund-policy"
+                  className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                >
+                  Refund &amp; Returns Policy
+                </Link>
+                .
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-gray-200 bg-slate-50 p-6">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 text-green-700">
+                <Building2 className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 text-base font-semibold text-gray-900">
+                Real business &amp; support
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-zinc-600">
+                {BUSINESS.legalName}
+                <br />
+                {BUSINESS.address.line1}
+                <br />
+                {BUSINESS.address.city}, {BUSINESS.address.region}{" "}
+                {BUSINESS.address.postalCode}, {BUSINESS.address.countryName}
+                <br />
+                <a
+                  href={`mailto:${BUSINESS.supportEmail}`}
+                  className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                >
+                  {BUSINESS.supportEmail}
+                </a>
+                {BUSINESS.phone && BUSINESS.phoneHref ? (
+                  <>
+                    <br />
+                    <a
+                      href={BUSINESS.phoneHref}
+                      className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                    >
+                      {BUSINESS.phone}
+                    </a>
+                  </>
+                ) : null}
+              </p>
+              <p className="mt-2 text-sm leading-6 text-zinc-600">
+                <Link
+                  href="/about"
+                  className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                >
+                  About us
+                </Link>{" "}
+                ·{" "}
+                <Link
+                  href="/contact"
+                  className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                >
+                  Contact support
+                </Link>
+              </p>
+            </div>
           </div>
         </MaxWidthWrapper>
       </section>

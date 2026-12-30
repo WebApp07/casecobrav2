@@ -110,9 +110,9 @@ const DesignPreview = ({
             <div>
               <p className="font-medium text-zinc-950">Highlights</p>
               <ol className="mt-3 text-zinc-700 list-disc list-inside">
-                <li>Wireless charging compatible</li>
+                <li>Wireless charging compatible on supported iPhone models</li>
                 <li>TPU shock absorption</li>
-                <li>Packaging made from recycled materials</li>
+                <li>Made to order in 36 iPhone models</li>
                 <li>30-day returns on unused cases</li>
               </ol>
             </div>
@@ -193,21 +193,31 @@ const DesignPreview = ({
                 Check out <ArrowRight className="h-4 w-4 ml-1.5 inline" />
               </Button>
               <p className="mt-4 max-w-sm text-right text-xs leading-5 text-zinc-500">
-                Free shipping to 34 countries across North America and Europe.
-                Estimated delivery 7–14 business days. 30-day returns — see our{" "}
+                Free standard shipping to 34 countries across North America and
+                Europe. Estimated delivery 7–14 business days. 30-day returns on
+                unused cases; for change-of-mind returns, the customer pays
+                return shipping. See our{" "}
                 <Link
                   href="/refund-policy"
                   className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
                 >
                   Refund &amp; Returns Policy
                 </Link>
-                . You&apos;ll be redirected to Stripe to pay securely with your
-                debit or credit card. By checking out, you agree to our{" "}
+                . You&apos;ll be redirected to Stripe to pay securely on an
+                SSL/TLS-encrypted connection with your debit or credit card. By
+                checking out, you agree to our{" "}
                 <Link
                   href="/terms"
                   className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
                 >
                   Terms
+                </Link>
+                . Questions before you order?{" "}
+                <Link
+                  href="/contact"
+                  className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                >
+                  Contact support
                 </Link>
                 .
               </p>

@@ -131,9 +131,13 @@ export async function POST(req: Request) {
         },
       });
 
-      await resend.emails.send({
-        from: "customizephonecase <saas.bus.zero.to.hero@gmail.com>",
+      const { error: emailError } = await resend.emails.send({
+        from:
+          process.env.ORDER_FROM_EMAIL ??
+          process.env.CONTACT_FROM_EMAIL ??
+          "customizephonecase <support@customizephonecase.com>",
         to: [billingDetails.email],
+        reply_to: process.env.CONTACT_TO_EMAIL ?? "support@customizephonecase.com",
         subject: "Thanks for your order!",
         react: OrderReceivedEmail({
           orderId,
@@ -149,6 +153,10 @@ export async function POST(req: Request) {
           },
         }),
       });
+
+      if (emailError) {
+        console.error("Order confirmation email error:", emailError);
+      }
     }
 
     return NextResponse.json({ result: event, ok: true });

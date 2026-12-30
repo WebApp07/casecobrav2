@@ -1,5 +1,6 @@
 import Link from "next/link";
 import MaxWidthWrapper from "./MaxWidthWrapper";
+import { BUSINESS } from "@/config/business";
 
 const footerLinks = [
   { label: "Shipping", href: "/shipping" },
@@ -27,21 +28,35 @@ const Footer = () => {
             </p>
 
             <p className="mt-5 text-sm font-semibold text-gray-900">
-              Keyversely LLC
+              {BUSINESS.legalName}
             </p>
             <address className="mt-1 text-sm not-italic leading-6 text-muted-foreground">
-              63 N Burritt Ave, Rm 1180
+              {BUSINESS.address.line1}
               <br />
-              Buffalo, WY 82834
+              {BUSINESS.address.city}, {BUSINESS.address.region}{" "}
+              {BUSINESS.address.postalCode}
               <br />
-              United States
+              {BUSINESS.address.countryName}
             </address>
-            <a
-              href="mailto:support@keyversely.com"
-              className="mt-2 inline-block text-sm text-muted-foreground underline decoration-gray-300 underline-offset-2 transition-colors hover:text-gray-600"
-            >
-              support@keyversely.com
-            </a>
+            <div className="mt-2 flex flex-col gap-1 text-sm text-muted-foreground">
+              <a
+                href={`mailto:${BUSINESS.supportEmail}`}
+                className="inline-block underline decoration-gray-300 underline-offset-2 transition-colors hover:text-gray-600"
+              >
+                {BUSINESS.supportEmail}
+              </a>
+              {BUSINESS.phone && BUSINESS.phoneHref ? (
+                <a
+                  href={BUSINESS.phoneHref}
+                  className="inline-block underline decoration-gray-300 underline-offset-2 transition-colors hover:text-gray-600"
+                >
+                  {BUSINESS.phone}
+                </a>
+              ) : null}
+              <span className="text-xs leading-5 text-slate-500">
+                Support: {BUSINESS.supportHours}
+              </span>
+            </div>
           </div>
 
           <div>
@@ -58,6 +73,12 @@ const Footer = () => {
                 className="text-sm text-muted-foreground transition-colors hover:text-gray-600"
               >
                 Design your case
+              </Link>
+              <Link
+                href="/about"
+                className="text-sm text-muted-foreground transition-colors hover:text-gray-600"
+              >
+                About Us
               </Link>
             </nav>
           </div>
@@ -84,9 +105,18 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-gray-200 py-5">
+          <p className="text-xs leading-5 text-muted-foreground">
+            Secure checkout powered by Stripe on an SSL/TLS-encrypted
+            connection. We accept Visa, Mastercard, American Express, and
+            Discover. Prices are in USD.
+          </p>
+        </div>
+
+        <div className="border-t border-gray-200 py-5">
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} Keyversely LLC. All rights
-            reserved. customizephonecase is a brand of Keyversely LLC.
+            &copy; {new Date().getFullYear()} {BUSINESS.legalName}. All rights
+            reserved. customizephonecase is a brand of {BUSINESS.legalName}, a{" "}
+            {BUSINESS.legalEntityType}.
           </p>
         </div>
       </MaxWidthWrapper>

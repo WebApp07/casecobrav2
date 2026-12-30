@@ -6,6 +6,7 @@ import {
   LegalSection,
   legalLinkClass,
 } from "@/components/legal/LegalPage";
+import { BUSINESS } from "@/config/business";
 import { constructMetadata } from "@/lib/utils";
 
 export const metadata: Metadata = constructMetadata({
@@ -20,6 +21,7 @@ const RefundPolicyPage = () => {
     <LegalPage
       title="Refund & Returns Policy"
       description="We want you to be happy with your case. This policy explains your 30-day return window, who pays return shipping, and how custom items are handled."
+      lastUpdated={BUSINESS.lastUpdated}
     >
       <div className="rounded-xl border border-green-200 bg-green-50/60 p-5 text-sm leading-6 text-zinc-800 sm:p-6">
         <p className="font-semibold text-gray-900">The short version</p>
@@ -166,8 +168,8 @@ const RefundPolicyPage = () => {
       <LegalSection title="5. How to start a return">
         <p>
           Email{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
           </a>{" "}
           with:
         </p>
@@ -214,8 +216,8 @@ const RefundPolicyPage = () => {
         <p>
           You may cancel an order for a full refund before production starts.
           Email us as soon as possible at{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
           </a>{" "}
           with your order number. Because each case is made to order,
           cancellation may not be possible once production has begun. If the
@@ -250,9 +252,18 @@ const RefundPolicyPage = () => {
       <LegalSection title="11. Contact us">
         <p>
           Questions about a return or refund? Email{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
-          </a>{" "}
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
+          </a>
+          {BUSINESS.phone && BUSINESS.phoneHref ? (
+            <>
+              {" "}
+              or call{" "}
+              <a href={BUSINESS.phoneHref} className={legalLinkClass}>
+                {BUSINESS.phone}
+              </a>
+            </>
+          ) : null}{" "}
           or use our{" "}
           <Link href="/contact" className={legalLinkClass}>
             contact page

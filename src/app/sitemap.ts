@@ -13,6 +13,7 @@ const routes: Array<{
     priority: 0.9,
   },
   { path: "/configure/upload", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/about", changeFrequency: "monthly", priority: 0.5 },
   { path: "/shipping", changeFrequency: "monthly", priority: 0.4 },
   { path: "/refund-policy", changeFrequency: "monthly", priority: 0.4 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },

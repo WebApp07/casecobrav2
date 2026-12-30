@@ -55,10 +55,10 @@ const ThankYou = () => {
             If you have just paid, please check your confirmation email. If you
             need help, contact{" "}
             <a
-              href="mailto:support@keyversely.com"
+              href="mailto:support@customizephonecase.com"
               className="font-medium text-green-700 underline underline-offset-2"
             >
-              support@keyversely.com
+              support@customizephonecase.com
             </a>{" "}
             with your order number.
           </p>

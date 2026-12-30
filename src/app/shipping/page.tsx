@@ -5,6 +5,7 @@ import {
   LegalSection,
   legalLinkClass,
 } from "@/components/legal/LegalPage";
+import { BUSINESS } from "@/config/business";
 import { SHIPPING_COUNTRIES } from "@/config/shipping";
 import { constructMetadata } from "@/lib/utils";
 
@@ -20,6 +21,7 @@ const ShippingPage = () => {
     <LegalPage
       title="Shipping Policy"
       description="Everything you need to know about where we ship, delivery estimates, and shipping costs."
+      lastUpdated={BUSINESS.lastUpdated}
     >
       <div className="rounded-xl border border-green-200 bg-green-50/60 p-5 text-sm leading-6 text-zinc-800 sm:p-6">
         <p className="font-semibold text-gray-900">Shipping at a glance</p>
@@ -154,8 +156,8 @@ const ShippingPage = () => {
           few days to activate and may not update every day. If you have not
           received tracking within 5 business days of your order confirmation,
           contact us at{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
           </a>{" "}
           and we will check on your order.
         </p>
@@ -200,8 +202,8 @@ const ShippingPage = () => {
         <p>
           If your package is lost in transit or arrives damaged, contact us
           within 30 days at{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
           </a>
           . Keep the packaging and take photos of any damage. We will help with
           the carrier claim and arrange a replacement or refund where
@@ -216,9 +218,18 @@ const ShippingPage = () => {
       <LegalSection title="8. Contact us">
         <p>
           Questions about shipping? Email{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
-          </a>{" "}
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
+          </a>
+          {BUSINESS.phone && BUSINESS.phoneHref ? (
+            <>
+              {" "}
+              or call{" "}
+              <a href={BUSINESS.phoneHref} className={legalLinkClass}>
+                {BUSINESS.phone}
+              </a>
+            </>
+          ) : null}{" "}
           or use our{" "}
           <Link href="/contact" className={legalLinkClass}>
             contact page

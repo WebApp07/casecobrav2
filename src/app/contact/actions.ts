@@ -68,7 +68,7 @@ export async function sendContactMessage(
     return {
       ok: false,
       message:
-        "Our contact form is temporarily unavailable. Please email support@keyversely.com directly and we will help you.",
+        "Our contact form is temporarily unavailable. Please email support@customizephonecase.com directly and we will help you.",
     };
   }
 
@@ -90,8 +90,8 @@ export async function sendContactMessage(
     const { error } = await resend.emails.send({
       from:
         process.env.CONTACT_FROM_EMAIL ??
-        "customizephonecase <saas.bus.zero.to.hero@gmail.com>",
-      to: process.env.CONTACT_TO_EMAIL ?? "support@keyversely.com",
+        "customizephonecase <support@customizephonecase.com>",
+      to: process.env.CONTACT_TO_EMAIL ?? "support@customizephonecase.com",
       reply_to: email,
       subject: `[customizephonecase] ${topicLabels[topic]}`,
       text,
@@ -102,7 +102,7 @@ export async function sendContactMessage(
       return {
         ok: false,
         message:
-          "We could not send your message. Please email support@keyversely.com directly and we will help you.",
+          "We could not send your message. Please email support@customizephonecase.com directly and we will help you.",
       };
     }
 
@@ -116,7 +116,7 @@ export async function sendContactMessage(
     return {
       ok: false,
       message:
-        "We could not send your message. Please email support@keyversely.com directly and we will help you.",
+        "We could not send your message. Please email support@customizephonecase.com directly and we will help you.",
     };
   }
 }

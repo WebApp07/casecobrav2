@@ -6,6 +6,7 @@ import {
   LegalSection,
   legalLinkClass,
 } from "@/components/legal/LegalPage";
+import { BUSINESS } from "@/config/business";
 import { constructMetadata } from "@/lib/utils";
 
 export const metadata: Metadata = constructMetadata({
@@ -20,6 +21,7 @@ const TermsPage = () => {
     <LegalPage
       title="Terms & Conditions"
       description="These terms govern your use of our website and your purchase of custom phone cases from Keyversely LLC."
+      lastUpdated={BUSINESS.lastUpdated}
     >
       <LegalSection title="1. Who we are">
         <p>
@@ -38,9 +40,18 @@ const TermsPage = () => {
           United States
           <br />
           Email:{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
           </a>
+          {BUSINESS.phone && BUSINESS.phoneHref ? (
+            <>
+              <br />
+              Phone:{" "}
+              <a href={BUSINESS.phoneHref} className={legalLinkClass}>
+                {BUSINESS.phone}
+              </a>
+            </>
+          ) : null}
         </p>
         <p>
           By using this website, creating a design, or placing an order, you
@@ -104,8 +115,8 @@ const TermsPage = () => {
           Because cases are personalized, changes or cancellations may not be
           possible once production has started. If you notice a mistake, contact
           us immediately at{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
           </a>{" "}
           and we will do our best to help.
         </p>
@@ -266,8 +277,8 @@ const TermsPage = () => {
         </p>
         <p>
           If you have a problem, please contact us first at{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
           </a>
           . We will try to resolve it promptly. Nothing in this section prevents
           you from bringing a claim in a court that has mandatory jurisdiction
@@ -287,9 +298,18 @@ const TermsPage = () => {
       <LegalSection title="16. Contact us">
         <p>
           Questions about these Terms? Contact Keyversely LLC at{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
-          </a>{" "}
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
+          </a>
+          {BUSINESS.phone && BUSINESS.phoneHref ? (
+            <>
+              {" "}
+              or call{" "}
+              <a href={BUSINESS.phoneHref} className={legalLinkClass}>
+                {BUSINESS.phone}
+              </a>
+            </>
+          ) : null}{" "}
           or write to us at 63 N Burritt Ave, Rm 1180, Buffalo, WY 82834, United
           States. You can also use our{" "}
           <Link href="/contact" className={legalLinkClass}>

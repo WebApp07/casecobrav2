@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>customizephonecase - Google Merchant Center feed</title>
+    <link>https://www.customizephonecase.com/products/custom-iphone-case</link>
+    <description>Custom photo iPhone cases made to order by Keyversely LLC.</description>
+
+    <item>
+      <g:id>custom-iphone-case</g:id>
+      <g:title>Custom iPhone Case - Personalized Photo Case</g:title>
+      <g:description>Turn your favorite photo into a durable, made-to-order iPhone case. Choose from 36 iPhone models, silicone or soft polycarbonate, and a smooth or textured finish. Optional magnetic wireless charger. Base price $29.99 with free standard shipping. Most orders arrive within 7-14 business days. 30-day returns on unused cases.</g:description>
+      <g:link>https://www.customizephonecase.com/products/custom-iphone-case</g:link>
+      <g:image_link>https://www.customizephonecase.com/products/custom-iphone-case-1.jpg</g:image_link>
+      <g:additional_image_link>https://www.customizephonecase.com/products/custom-iphone-case-2.jpg</g:additional_image_link>
+      <g:additional_image_link>https://www.customizephonecase.com/products/custom-iphone-case-3.jpg</g:additional_image_link>
+      <g:price>29.99 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>customizephonecase</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>2353</g:google_product_category>
+      <g:product_type>Electronics &gt; Mobile Phone Accessories &gt; Custom iPhone Cases</g:product_type>
+    </item>
+  </channel>
+</rss>

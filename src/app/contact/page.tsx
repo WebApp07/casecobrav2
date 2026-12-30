@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, Package } from "lucide-react";
+import { Clock, Mail, MapPin, Package, Phone } from "lucide-react";
 import MaxWidthWrapper from "@/components/MaxWidthWrapper";
+import { BUSINESS } from "@/config/business";
 import { constructMetadata } from "@/lib/utils";
 import { legalLinkClass } from "@/components/legal/LegalPage";
 import ContactForm from "./ContactForm";
@@ -9,7 +10,7 @@ import ContactForm from "./ContactForm";
 export const metadata: Metadata = constructMetadata({
   title: "Contact Us | customizephonecase",
   description:
-    "Contact Keyversely LLC for help with an order, custom design, shipping, or return. Email support@keyversely.com or use our contact form.",
+    "Contact Keyversely LLC for help with an order, custom design, shipping, or return. Email support@customizephonecase.com (preferred), call +1 307 785 6160, or use our contact form.",
   path: "/contact",
 });
 
@@ -37,16 +38,35 @@ const ContactPage = () => {
                   Email us
                 </div>
                 <a
-                  href="mailto:support@keyversely.com"
+                  href="mailto:support@customizephonecase.com"
                   className="mt-3 inline-block text-base font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 transition-colors hover:decoration-green-700"
                 >
-                  support@keyversely.com
+                  support@customizephonecase.com
                 </a>
                 <p className="mt-2 text-sm leading-6 text-zinc-600">
-                  The fastest way to reach us. Include your order number if your
-                  question is about an existing order.
+                  Preferred contact method: Email. The fastest way to reach us.
+                  Include your order number if your question is about an
+                  existing order.
                 </p>
               </div>
+
+              {BUSINESS.phone && BUSINESS.phoneHref ? (
+                <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-gray-900">
+                    <Phone className="h-4 w-4 text-green-600" />
+                    Call us
+                  </div>
+                  <a
+                    href={BUSINESS.phoneHref}
+                    className="mt-3 inline-block text-base font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 transition-colors hover:decoration-green-700"
+                  >
+                    {BUSINESS.phone}
+                  </a>
+                  <p className="mt-2 text-sm leading-6 text-zinc-600">
+                    {BUSINESS.supportHours}. {BUSINESS.responseTime}
+                  </p>
+                </div>
+              ) : null}
 
               <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-semibold text-gray-900">
@@ -54,17 +74,22 @@ const ContactPage = () => {
                   Business details
                 </div>
                 <address className="mt-3 text-sm not-italic leading-6 text-zinc-700">
-                  Keyversely LLC
+                  {BUSINESS.legalName}
                   <br />
-                  63 N Burritt Ave, Rm 1180
+                  {BUSINESS.address.line1}
                   <br />
-                  Buffalo, WY 82834
+                  {BUSINESS.address.city}, {BUSINESS.address.region}{" "}
+                  {BUSINESS.address.postalCode}
                   <br />
-                  United States
+                  {BUSINESS.address.countryName}
                 </address>
                 <p className="mt-3 text-xs leading-5 text-zinc-500">
                   This is our business address, not a returns center. Please
-                  request return instructions before shipping anything to us.
+                  request return instructions before shipping anything to us.{" "}
+                  <Link href="/about" className={legalLinkClass}>
+                    Learn more about us
+                  </Link>
+                  .
                 </p>
               </div>
 
@@ -74,9 +99,9 @@ const ContactPage = () => {
                   Response times
                 </div>
                 <p className="mt-3 text-sm leading-6 text-zinc-700">
-                  We normally respond within 1–2 business days, Monday to
-                  Friday, excluding U.S. holidays. Messages about damaged or
-                  incorrect orders are prioritized.
+                  Preferred contact method: {BUSINESS.preferredContactMethod}.{" "}
+                  {BUSINESS.supportHours}. {BUSINESS.responseTime} Messages
+                  about damaged or incorrect orders are prioritized.
                 </p>
               </div>
 

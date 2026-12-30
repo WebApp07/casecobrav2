@@ -37,7 +37,7 @@ const buildMailtoHref = (formData: FormData) => {
     message,
   ].join("\n");
 
-  return `mailto:support@keyversely.com?subject=${encodeURIComponent(
+  return `mailto:support@customizephonecase.com?subject=${encodeURIComponent(
     `[customizephonecase] ${topicLabels[topic] ?? "Website inquiry"}`,
   )}&body=${encodeURIComponent(body)}`;
 };
@@ -70,7 +70,7 @@ const ContactForm = () => {
       setState({
         ok: false,
         message:
-          "We could not send your message. Please email support@keyversely.com directly and we will help you.",
+          "We could not send your message. Please email support@customizephonecase.com directly and we will help you.",
       });
     } finally {
       setIsPending(false);
@@ -190,10 +190,10 @@ const ContactForm = () => {
             {!state.ok ? (
               <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-medium">
                 <a
-                  href="mailto:support@keyversely.com"
+                  href="mailto:support@customizephonecase.com"
                   className="underline decoration-current underline-offset-2"
                 >
-                  Email support@keyversely.com
+                  Email support@customizephonecase.com
                 </a>
                 {fallbackHref ? (
                   <a

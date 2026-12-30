@@ -6,6 +6,7 @@ import {
   LegalSection,
   legalLinkClass,
 } from "@/components/legal/LegalPage";
+import { BUSINESS } from "@/config/business";
 import { constructMetadata } from "@/lib/utils";
 
 export const metadata: Metadata = constructMetadata({
@@ -20,6 +21,7 @@ const PrivacyPage = () => {
     <LegalPage
       title="Privacy Policy"
       description="This policy explains what information Keyversely LLC collects, why we collect it, and the choices you have."
+      lastUpdated={BUSINESS.lastUpdated}
     >
       <LegalSection title="1. Who we are">
         <p>
@@ -37,9 +39,18 @@ const PrivacyPage = () => {
           United States
           <br />
           Email:{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
           </a>
+          {BUSINESS.phone && BUSINESS.phoneHref ? (
+            <>
+              <br />
+              Phone:{" "}
+              <a href={BUSINESS.phoneHref} className={legalLinkClass}>
+                {BUSINESS.phone}
+              </a>
+            </>
+          ) : null}
         </p>
       </LegalSection>
 
@@ -141,8 +152,9 @@ const PrivacyPage = () => {
           <li>
             <strong className="font-semibold text-gray-900">Service providers.</strong>{" "}
             Kinde (account authentication), UploadThing (image hosting), Stripe
-            (payments), Resend (transactional and contact email), and our
-            hosting and database providers.
+            (payments), Resend (transactional and contact email), Google
+            (analytics and advertising conversion measurement), and our hosting
+            and database providers.
           </li>
           <li>
             <strong className="font-semibold text-gray-900">Production and shipping partners.</strong>{" "}
@@ -173,8 +185,21 @@ const PrivacyPage = () => {
         <p>
           We use essential cookies and similar technologies to keep you signed
           in, secure checkout, remember your design while you sign in, and
-          operate the website. We do not currently use advertising or analytics
-          cookies. For details, see our{" "}
+          operate the website, as described in our{" "}
+          <Link href="/cookies" className={legalLinkClass}>
+            Cookie Policy
+          </Link>
+          .
+        </p>
+        <p>
+          We also use Google Analytics 4 to understand how visitors use the
+          store and Google Ads conversion measurement to see when an ad leads to
+          an order. These tools collect device, browser, and interaction data
+          such as pages viewed and purchase events. In our configuration, IP
+          anonymization is enabled and Google signals and ad personalization are
+          disabled, so we do not use them to build advertising profiles or serve
+          personalized ads. You can control these cookies through your browser
+          settings and Google&apos;s opt-out tools described in our{" "}
           <Link href="/cookies" className={legalLinkClass}>
             Cookie Policy
           </Link>
@@ -236,8 +261,8 @@ const PrivacyPage = () => {
         </p>
         <p>
           To exercise a right, email{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
           </a>
           . We may need to verify your identity before fulfilling a request and
           will respond within the time required by law. You may use an
@@ -273,9 +298,18 @@ const PrivacyPage = () => {
       <LegalSection title="14. Contact us">
         <p>
           Questions about this policy or your personal information? Email{" "}
-          <a href="mailto:support@keyversely.com" className={legalLinkClass}>
-            support@keyversely.com
-          </a>{" "}
+          <a href="mailto:support@customizephonecase.com" className={legalLinkClass}>
+            support@customizephonecase.com
+          </a>
+          {BUSINESS.phone && BUSINESS.phoneHref ? (
+            <>
+              {" "}
+              or call{" "}
+              <a href={BUSINESS.phoneHref} className={legalLinkClass}>
+                {BUSINESS.phone}
+              </a>
+            </>
+          ) : null}{" "}
           or write to Keyversely LLC, 63 N Burritt Ave, Rm 1180, Buffalo, WY
           82834, United States. You can also use our{" "}
           <Link href="/contact" className={legalLinkClass}>

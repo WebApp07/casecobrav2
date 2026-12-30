@@ -1,5 +1,6 @@
 import MaxWidthWrapper from "@/components/MaxWidthWrapper";
 import { buttonVariants } from "@/components/ui/button";
+import { BUSINESS } from "@/config/business";
 import { BASE_PRICE, PRODUCT_PRICES } from "@/config/products";
 import { SHIPPING_COUNTRY_CODES } from "@/config/shipping";
 import { SITE_URL } from "@/lib/site";
@@ -59,7 +60,7 @@ const productJsonLd = {
     `${SITE_URL}/products/custom-iphone-case-3.jpg`,
   ],
   description:
-    "Personalized iPhone case printed with your photo. Choose from 36 iPhone models, silicone or soft polycarbonate, a smooth or textured finish, and an optional MagSafe wireless charger. Made to order and shipped free to the US, Canada, UK, EU, Norway, Switzerland, Iceland, and Liechtenstein.",
+    "Personalized iPhone case printed with your photo. Choose from 36 iPhone models, silicone or soft polycarbonate, a smooth or textured finish, and an optional magnetic wireless charger. Made to order and shipped free to the US, Canada, UK, EU, Norway, Switzerland, Iceland, and Liechtenstein.",
   sku: "custom-iphone-case",
   category: "Cell Phone Cases",
   brand: {
@@ -76,7 +77,7 @@ const productJsonLd = {
     itemCondition: "https://schema.org/NewCondition",
     seller: {
       "@type": "Organization",
-      name: "Keyversely LLC",
+      name: BUSINESS.legalName,
     },
     shippingDetails: {
       "@type": "OfferShippingDetails",
@@ -99,7 +100,7 @@ const productJsonLd = {
         },
         transitTime: {
           "@type": "QuantitativeValue",
-          minValue: 5,
+          minValue: 7,
           maxValue: 12,
           unitCode: "DAY",
         },
@@ -112,7 +113,9 @@ const productJsonLd = {
         "https://schema.org/MerchantReturnFiniteReturnWindow",
       merchantReturnDays: 30,
       returnMethod: "https://schema.org/ReturnByMail",
-      returnFees: "https://schema.org/ReturnShippingFee",
+      returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+      refundType: "https://schema.org/FullRefund",
+      merchantReturnLink: `${SITE_URL}/refund-policy`,
     },
   },
 };
@@ -161,7 +164,7 @@ const pricingRows = [
     price: `+ ${formatPrice(PRODUCT_PRICES.finish.textured / 100)}`,
   },
   {
-    label: "MagSafe wireless charger",
+    label: "Magnetic wireless charger",
     detail: "Wireless charger shipped with your case",
     price: `+ ${formatPrice(PRODUCT_PRICES.accessories.magsafeCharger / 100)}`,
   },
@@ -176,7 +179,7 @@ const steps = [
   {
     title: "Design your case",
     description:
-      "Pick your iPhone model, material, finish, and optional MagSafe charger. Position your photo exactly how you want it.",
+      "Pick your iPhone model, material, finish, and optional magnetic wireless charger. Position your photo exactly how you want it.",
   },
   {
     title: "We print and ship",
@@ -194,7 +197,7 @@ const faqs = [
   {
     question: "How much does a custom case cost?",
     answer:
-      "The base case is $29.99. Soft polycarbonate adds $8, a textured finish adds $4, and the optional MagSafe wireless charger adds $15. The most expensive configuration is $56.99, and standard shipping is always free.",
+      "The base case is $29.99. Soft polycarbonate adds $8, a textured finish adds $4, and the optional magnetic wireless charger adds $15. The most expensive configuration is $56.99, and standard shipping is always free.",
   },
   {
     question: "Can I use any photo?",
@@ -214,7 +217,7 @@ const faqs = [
   {
     question: "Is the case compatible with wireless charging?",
     answer:
-      "Yes. Wireless charging works on supported iPhone models. If you select the optional MagSafe wireless charger add-on, the charger is shipped together with your case.",
+      "Yes. Wireless charging works on supported iPhone models. If you select the optional magnetic wireless charger add-on (compatible with MagSafe iPhones), the charger is shipped together with your case.",
   },
 ];
 
@@ -337,7 +340,7 @@ const ProductPage = () => {
               </li>
               <li className="flex items-start gap-2">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
-                Optional MagSafe wireless charger add-on
+                Optional magnetic wireless charger add-on
               </li>
               <li className="flex items-start gap-2">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
@@ -348,6 +351,55 @@ const ProductPage = () => {
             <p className="mt-5 text-sm text-zinc-500">
               Fits 36 iPhone models, from iPhone X to iPhone 18 Pro Max.
             </p>
+
+            <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-5 text-zinc-500">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-green-600" />
+              Secure checkout with Stripe · SSL/TLS encrypted · Visa,
+              Mastercard, American Express, and Discover
+            </p>
+
+            <div className="mt-5 rounded-xl border border-gray-200 bg-white p-4 text-xs leading-5 text-zinc-600">
+              <p className="font-semibold text-gray-900">
+                Sold by {BUSINESS.legalName}
+              </p>
+              <p className="mt-1">
+                {BUSINESS.address.line1}, {BUSINESS.address.city},{" "}
+                {BUSINESS.address.region} {BUSINESS.address.postalCode},{" "}
+                {BUSINESS.address.countryName}. Questions? Email{" "}
+                <a
+                  href={`mailto:${BUSINESS.supportEmail}`}
+                  className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                >
+                  {BUSINESS.supportEmail}
+                </a>
+                {BUSINESS.phone && BUSINESS.phoneHref ? (
+                  <>
+                    {" "}
+                    or call{" "}
+                    <a
+                      href={BUSINESS.phoneHref}
+                      className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                    >
+                      {BUSINESS.phone}
+                    </a>
+                  </>
+                ) : null}
+                .{" "}
+                <Link
+                  href="/about"
+                  className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                >
+                  About us
+                </Link>{" "}
+                ·{" "}
+                <Link
+                  href="/contact"
+                  className="font-medium text-green-700 underline decoration-green-700/30 underline-offset-2 hover:decoration-green-700"
+                >
+                  Contact support
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
       </MaxWidthWrapper>

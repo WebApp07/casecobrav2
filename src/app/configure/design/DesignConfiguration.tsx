@@ -190,7 +190,7 @@ const DesignConfigurator = ({
           >
             <NextImage
               fill
-              alt="phone image"
+              alt="Phone case template preview"
               src="/phone-template.png"
               className="pointer-events-none z-50 select-none"
             />
@@ -233,7 +233,7 @@ const DesignConfigurator = ({
             <NextImage
               src={imageUrl}
               fill
-              alt="your image"
+              alt="Your uploaded photo on the case"
               className="pointer-events-none"
             />
           </div>
@@ -497,10 +497,7 @@ const DesignConfigurator = ({
                       <span>
                         <span className="flex items-center gap-2">
                           <span className="text-sm font-medium text-gray-900">
-                            MagSafe charger
-                          </span>
-                          <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-600">
-                            Popular
+                            Magnetic wireless charger
                           </span>
                         </span>
                         <span className="block text-gray-500">
@@ -558,7 +555,7 @@ const DesignConfigurator = ({
             <ArrowRight className="ml-1.5 inline h-4 w-4" />
           </Button>
           <p className="mt-3 text-center text-xs text-zinc-500">
-            Printed in 48 hours
+            Made to order · Estimated delivery 7–14 business days
           </p>
         </div>
       </div>

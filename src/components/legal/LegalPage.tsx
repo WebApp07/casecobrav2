@@ -9,10 +9,12 @@ export const legalLinkClass =
 export const LegalPage = ({
   title,
   description,
+  lastUpdated,
   children,
 }: {
   title: string;
   description: string;
+  lastUpdated?: string;
   children: ReactNode;
 }) => {
   return (
@@ -31,6 +33,11 @@ export const LegalPage = ({
             {title}
           </h1>
           <p className="mt-4 text-lg leading-8 text-zinc-700">{description}</p>
+          {lastUpdated ? (
+            <p className="mt-3 text-sm text-zinc-500">
+              Last updated: {lastUpdated}
+            </p>
+          ) : null}
 
           <div className="mt-10 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10">
             <div className="space-y-8 text-[15px] leading-7 text-zinc-700">
